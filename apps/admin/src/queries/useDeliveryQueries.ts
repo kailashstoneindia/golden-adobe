@@ -104,6 +104,8 @@ export function useDeliveryQueueQuery(query: QueueQuery) {
     queryKey: deliveryKeys.queue(query),
     queryFn: () => deliveryService.assignments.queue(query),
     staleTime: APP_CONSTANTS.staleTimeMs,
+    // Ops open this page to see what is waiting right now: always ask the server.
+    refetchOnMount: 'always',
   });
 }
 

@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { APP_CONSTANTS } from '@/constants/appConstants';
 import { ordersService } from '@/services/api/ordersService';
+import { deliveryKeys } from '@/queries/useDeliveryQueries';
 
 export const ORDERS_QUERY_KEYS = {
   all: ['orders'] as const,
@@ -59,6 +60,9 @@ export function useRefundOrderMutation() {
     // problem, so the history and the remaining amount must come from the server.
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ORDERS_QUERY_KEYS.all });
+      // Orders and deliveries move together (a refund or override changes who can be
+      // sent out), so the queue and board refresh with the order screens.
+      queryClient.invalidateQueries({ queryKey: deliveryKeys.all });
     },
   });
 }
@@ -69,6 +73,9 @@ export function useCancelAdminOrderMutation() {
     mutationFn: (orderId: string) => ordersService.cancelOrder(orderId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ORDERS_QUERY_KEYS.all });
+      // Orders and deliveries move together (a refund or override changes who can be
+      // sent out), so the queue and board refresh with the order screens.
+      queryClient.invalidateQueries({ queryKey: deliveryKeys.all });
     },
   });
 }
@@ -80,6 +87,9 @@ export function useOverrideVendorGroupStatusMutation() {
       ordersService.overrideVendorGroupStatus(options.groupId, options.body),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ORDERS_QUERY_KEYS.all });
+      // Orders and deliveries move together (a refund or override changes who can be
+      // sent out), so the queue and board refresh with the order screens.
+      queryClient.invalidateQueries({ queryKey: deliveryKeys.all });
     },
   });
 }
