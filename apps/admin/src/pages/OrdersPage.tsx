@@ -29,6 +29,7 @@ import { ApiClientError } from '@/services/api/apiClient';
 import styles from '@/styles/shared.module.css';
 import type { RefundNotice, RefundOutcome } from '@/types/orders.types';
 import { formatDateTime } from '@/utils/date';
+import { deliverySummary, hasFailedDelivery } from '@/utils/deliverySummary';
 import { formatPaise } from '@/utils/money';
 
 export function OrdersPage() {
@@ -191,6 +192,7 @@ export function OrdersPage() {
                 <th>Order</th>
                 <th>Customer</th>
                 <th>Status</th>
+                <th>Delivery</th>
                 <th>Total</th>
                 <th>Paid</th>
                 <th>Payment id</th>
@@ -212,6 +214,16 @@ export function OrdersPage() {
                   <td>{order.orderNumber}</td>
                   <ContactCell contact={order.customer} />
                   <td>{labelFor(ORDER_STATUS_LABELS, order.status)}</td>
+                  <td
+                    data-tone={hasFailedDelivery(order.vendorGroups) ? 'danger' : undefined}
+                    style={
+                      hasFailedDelivery(order.vendorGroups)
+                        ? { color: 'var(--color-brick)', fontWeight: 600 }
+                        : undefined
+                    }
+                  >
+                    {deliverySummary(order.status, order.vendorGroups)}
+                  </td>
                   <td>₹{order.grandTotal}</td>
                   <td>{order.capturedPaise != null ? formatPaise(order.capturedPaise) : '—'}</td>
                   <td className={styles.mono}>{order.razorpayPaymentId ?? '—'}</td>
