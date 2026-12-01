@@ -932,7 +932,9 @@ describe('OrdersPage delivery', () => {
     renderPage();
     const user = userEvent.setup();
     await user.click(await screen.findByRole('row', { name: /Asha Rao/ }));
-    const label = await screen.findByText('Delivery failed', { selector: '[data-tone]' });
+    // The grid row is red too, so look inside the modal for the group's own label.
+    const dialog = await screen.findByRole('dialog');
+    const label = within(dialog).getByText('Delivery failed', { selector: '[data-tone]' });
     expect(label).toHaveAttribute('data-tone', 'danger');
   });
 
@@ -1014,5 +1016,67 @@ describe('OrdersPage order number', () => {
 
     await user.click(cell);
     expect(screen.getByRole('heading', { name: 'Order GA-10042' })).toBeInTheDocument();
+  });
+});
+
+// Decision 0060: the grid says where the goods are, not only whether the order is confirmed.
+describe('OrdersPage delivery column', () => {
+  const groupOf = (status: string, shopName = 'Shop') =>
+    ({
+      id: `g-${status}-${shopName}`,
+      orderId: 'o',
+      vendorId: 'v',
+      shopName,
+      subtotal: 100,
+      loadingUnloadingFee: 0,
+      status,
+      items: [],
+      vendor: null,
+      createdAt: '2026-11-01T10:00:00.000Z',
+      updatedAt: '2026-11-01T10:00:00.000Z',
+    }) as unknown as AdminOrderDto['vendorGroups'][number];
+
+  beforeEach(() => {
+    orders = [
+      order({ id: 'del', status: 'confirmed', vendorGroups: [groupOf('delivered')] }),
+      order({
+        id: 'mix',
+        status: 'confirmed',
+        vendorGroups: [groupOf('delivered', 'A'), groupOf('shipped', 'B')],
+      }),
+      order({ id: 'bad', status: 'confirmed', vendorGroups: [groupOf('delivery_failed')] }),
+      order({ id: 'can', status: 'cancelled', vendorGroups: [groupOf('cancelled')] }),
+    ];
+    refunds = {};
+    refundBodies = [];
+    refundListFetches = 0;
+    refundsGate = null;
+    refundsListFails = false;
+    refundPostGate = null;
+    ordersListFetches = 0;
+    refundReply = { status: 200 };
+    useHandlers();
+  });
+
+  it('has a Delivery column next to the order status', async () => {
+    renderPage();
+    expect(await screen.findByRole('columnheader', { name: 'Delivery' })).toBeInTheDocument();
+  });
+
+  it('shows each order\u2019s delivery status in its row', async () => {
+    renderPage();
+    const row = async (id: string) => (await screen.findByText(id)).closest('tr')!;
+
+    expect(within(await row('del')).getByText('Delivered')).toBeInTheDocument();
+    expect(within(await row('mix')).getByText('1 Shipped, 1 Delivered')).toBeInTheDocument();
+    expect(within(await row('bad')).getByText('Delivery failed')).toBeInTheDocument();
+    // A cancelled order has no delivery to report, so its cell is a dash.
+    expect(within(await row('can')).getAllByText('—').length).toBeGreaterThan(0);
+  });
+
+  it('marks a failed delivery in red so ops see it at a glance', async () => {
+    renderPage();
+    const failed = await screen.findByText('Delivery failed', { selector: 'td, td *' });
+    expect(failed.closest('[data-tone="danger"]')).not.toBeNull();
   });
 });
