@@ -21,7 +21,7 @@ export function StopBanner({ reason }: Readonly<{ reason: string | null }>) {
 
 const styles = StyleSheet.create({
   banner: {
-    backgroundColor: Colors.brick,
+    backgroundColor: Colors.errorText,
     borderRadius: Radius.md,
     padding: Spacing.lg,
     gap: Spacing.xs,

@@ -57,7 +57,7 @@ export default function ArtisanProfileScreen() {
   if (profileQuery.isLoading) {
     return (
       <DemoScreen title="Ustaad profile" showBack>
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading profile…
         </Text>
       </DemoScreen>
@@ -93,7 +93,7 @@ export default function ArtisanProfileScreen() {
       <ArtisanDocumentCard profile={profile} />
       <ArtisanProfileFields values={values} onChange={updateField} />
       {formError ? (
-        <Text variant="caption" color={Colors.brick} style={styles.formError}>
+        <Text variant="caption" color={Colors.errorText} style={styles.formError}>
           {formError}
         </Text>
       ) : null}

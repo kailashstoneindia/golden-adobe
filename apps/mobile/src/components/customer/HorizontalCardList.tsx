@@ -25,7 +25,7 @@ export function HorizontalCardList({ items, onItemPress }: HorizontalCardListPro
       {items.map((item) => (
         <Pressable key={item.id} style={styles.card} onPress={() => onItemPress?.(item)}>
           <LinearGradient
-            colors={[Colors.skyTint, Colors.tangerineTint]}
+            colors={[Colors.primarySoft, Colors.primarySoft]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.image}
@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
     width: 140,
     backgroundColor: Colors.white,
     borderWidth: 1,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     borderRadius: Radius.md,
     padding: Spacing.sm + 2,
   },

@@ -175,7 +175,7 @@ export default function ArtisanOnboardScreen() {
             <Text variant="h1" style={styles.title}>
               Complete your profile
             </Text>
-            <Text variant="body" color={Colors.inkSoft}>
+            <Text variant="body" color={Colors.textMuted}>
               Customers can hire you once an admin verifies your profile and document.
             </Text>
           </View>
@@ -186,13 +186,13 @@ export default function ArtisanOnboardScreen() {
               return (
                 <View key={stepLabel} style={styles.stepItem}>
                   <View style={[styles.stepCircle, isReached ? styles.stepCircleActive : null]}>
-                    <Text variant="caption" color={isReached ? Colors.white : Colors.inkSoft}>
+                    <Text variant="caption" color={isReached ? Colors.white : Colors.textMuted}>
                       {stepIndex + 1}
                     </Text>
                   </View>
                   <Text
                     variant="caption"
-                    color={isReached ? Colors.navy : Colors.inkSoft}
+                    color={isReached ? Colors.text : Colors.textMuted}
                     style={styles.stepLabel}
                   >
                     {stepLabel}
@@ -203,12 +203,12 @@ export default function ArtisanOnboardScreen() {
           </View>
 
           {isLoadingProfile ? (
-            <Text variant="body" color={Colors.inkSoft}>
+            <Text variant="body" color={Colors.textMuted}>
               Loading your profile…
             </Text>
           ) : hasProfileLoadError ? (
             <>
-              <Text variant="body" color={Colors.brick}>
+              <Text variant="body" color={Colors.errorText}>
                 {ERROR_MESSAGES.artisanProfileFailed}
               </Text>
               <Button
@@ -229,7 +229,7 @@ export default function ArtisanOnboardScreen() {
 
               {currentStepIndex === BANK_STEP ? (
                 <>
-                  <Text variant="caption" color={Colors.inkSoft}>
+                  <Text variant="caption" color={Colors.textMuted}>
                     Needed before payouts. You can skip this and add it later from your profile.
                   </Text>
                   <ArtisanBankFields values={bankValues} onChange={updateBankField} />
@@ -237,7 +237,7 @@ export default function ArtisanOnboardScreen() {
               ) : null}
 
               {stepErrorMessage ? (
-                <Text variant="caption" color={Colors.brick} style={styles.formError}>
+                <Text variant="caption" color={Colors.errorText} style={styles.formError}>
                   {stepErrorMessage}
                 </Text>
               ) : null}
@@ -328,14 +328,14 @@ const styles = StyleSheet.create({
     height: 30,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: Colors.white,
   },
   stepCircleActive: {
-    borderColor: Colors.navy,
-    backgroundColor: Colors.navy,
+    borderColor: Colors.primary,
+    backgroundColor: Colors.primary,
   },
   stepLabel: {
     textAlign: 'center',

@@ -41,7 +41,7 @@ function discountDisplayValue(discount: number, isDiscountApplied: boolean): str
 }
 
 function PriceSummaryRow({ label, value, isEmphasized = false }: PriceSummaryRowProps) {
-  const labelColor = isEmphasized ? Colors.ink : Colors.inkSoft;
+  const labelColor = isEmphasized ? Colors.text : Colors.textMuted;
   const valueVariant = isEmphasized ? 'bodyMedium' : 'numericSm';
 
   return (
@@ -49,7 +49,7 @@ function PriceSummaryRow({ label, value, isEmphasized = false }: PriceSummaryRow
       <Text variant={isEmphasized ? 'bodyMedium' : 'caption'} color={labelColor}>
         {label}
       </Text>
-      <Text variant={valueVariant} color={isEmphasized ? Colors.ink : Colors.inkSoft}>
+      <Text variant={valueVariant} color={isEmphasized ? Colors.text : Colors.textMuted}>
         {value}
       </Text>
     </View>
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: Colors.line,
+    backgroundColor: Colors.border,
     marginVertical: Spacing.xs,
   },
 });

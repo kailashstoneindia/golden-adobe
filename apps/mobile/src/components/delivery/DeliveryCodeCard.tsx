@@ -11,12 +11,12 @@ import { Text } from '../ui';
 export function DeliveryCodeCard({ code }: Readonly<{ code: string }>) {
   return (
     <View style={styles.card}>
-      <Text variant="caption" color={Colors.navy}>
+      <Text variant="caption" color={Colors.text}>
         Tell the driver this code when your order arrives
       </Text>
       <Text
         variant="h1"
-        color={Colors.navy}
+        color={Colors.text}
         style={styles.code}
         accessibilityLabel={`Delivery code ${code.split('').join(' ')}`}
       >
@@ -31,7 +31,9 @@ const styles = StyleSheet.create({
     marginTop: Spacing.sm,
     padding: Spacing.md,
     borderRadius: Radius.md,
-    backgroundColor: Colors.skyTint,
+    backgroundColor: Colors.surface,
+    borderWidth: 2,
+    borderColor: Colors.primary,
     alignItems: 'center',
     gap: Spacing.xs,
   },

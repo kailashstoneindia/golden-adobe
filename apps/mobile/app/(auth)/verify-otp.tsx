@@ -119,12 +119,12 @@ export default function VerifyOtpScreen() {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.header}>
-            <BrandLogo size={72} style={styles.logo} />
+            <BrandLogo size={96} style={styles.logo} />
             <Text variant="label">Verification</Text>
             <Text variant="h1" style={styles.title}>
               Enter the code
             </Text>
-            <Text variant="body" color={Colors.inkSoft} style={styles.subtitle}>
+            <Text variant="body" color={Colors.textMuted} style={styles.subtitle}>
               Sent to {formatIndianPhoneDisplay(phone)}
             </Text>
           </View>
@@ -132,7 +132,7 @@ export default function VerifyOtpScreen() {
           <OtpInput value={otp} onChange={setOtp} error={error ?? undefined} />
 
           {devOtp ? (
-            <Text variant="caption" color={Colors.sky} style={styles.devHint}>
+            <Text variant="caption" color={Colors.primary} style={styles.devHint}>
               Your code: {devOtp}
             </Text>
           ) : null}

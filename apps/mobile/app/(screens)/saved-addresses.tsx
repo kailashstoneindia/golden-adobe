@@ -118,7 +118,7 @@ export default function SavedAddressesScreen() {
   if (addressesQuery.isLoading) {
     return (
       <DemoScreen title="Saved addresses" showBack>
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading addresses…
         </Text>
       </DemoScreen>

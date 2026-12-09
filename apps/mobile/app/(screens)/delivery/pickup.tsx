@@ -57,7 +57,7 @@ export default function DeliveryPickupScreen() {
       showBack
     >
       {job.blocked ? <StopBanner reason={job.blockedReason} /> : null}
-      <Text variant="body" color={Colors.inkSoft}>
+      <Text variant="body" color={Colors.textMuted}>
         Tick each item once it is loaded on the vehicle.
       </Text>
       {job.items.map((item) => {
@@ -80,7 +80,7 @@ export default function DeliveryPickupScreen() {
               </View>
               <View style={styles.itemText}>
                 <Text variant="bodyMedium">{item.name}</Text>
-                <Text variant="caption" color={Colors.inkSoft}>
+                <Text variant="caption" color={Colors.textMuted}>
                   {item.quantity}
                   {item.unit ? ` ${item.unit}` : ''}
                 </Text>
@@ -96,7 +96,7 @@ export default function DeliveryPickupScreen() {
         onPress={handlePickUp}
       />
       {!allLoaded && canPickUp ? (
-        <Text variant="caption" color={Colors.inkSoft} style={styles.hint}>
+        <Text variant="caption" color={Colors.textMuted} style={styles.hint}>
           Tick every item to continue.
         </Text>
       ) : null}
@@ -116,14 +116,14 @@ const styles = StyleSheet.create({
     height: 26,
     borderRadius: Radius.sm / 2,
     borderWidth: 1.5,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     backgroundColor: Colors.white,
     alignItems: 'center',
     justifyContent: 'center',
   },
   boxChecked: {
-    borderColor: Colors.navy,
-    backgroundColor: Colors.navy,
+    borderColor: Colors.primary,
+    backgroundColor: Colors.primary,
   },
   hint: { textAlign: 'center' },
 });

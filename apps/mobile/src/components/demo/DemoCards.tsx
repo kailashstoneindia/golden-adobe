@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
   vendorImg: {
     height: 56,
     borderRadius: 10,
-    backgroundColor: Colors.skyTint,
+    backgroundColor: Colors.primarySoft,
     marginBottom: Spacing.sm,
   },
   vendorName: {

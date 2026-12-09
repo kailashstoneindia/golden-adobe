@@ -51,7 +51,7 @@ export default function LocationGateScreen() {
         <Text variant="h1" style={styles.title}>
           Where should we search?
         </Text>
-        <Text variant="body" color={Colors.inkSoft} style={styles.subtitle}>
+        <Text variant="body" color={Colors.textMuted} style={styles.subtitle}>
           Prices and stock are local to your city. Enter a pincode or use your current location.
         </Text>
 
@@ -84,7 +84,7 @@ export default function LocationGateScreen() {
           }}
         />
 
-        <Text variant="caption" color={Colors.inkSoft} style={styles.hint}>
+        <Text variant="caption" color={Colors.textMuted} style={styles.hint}>
           {ERROR_MESSAGES.searchLocationRequired}
         </Text>
       </View>

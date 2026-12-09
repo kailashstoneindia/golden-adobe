@@ -72,7 +72,7 @@ export default function DeliveryFailScreen() {
       showBack
     >
       {job.blocked ? <StopBanner reason={job.blockedReason} /> : null}
-      <Text variant="caption" color={Colors.inkSoft}>
+      <Text variant="caption" color={Colors.textMuted}>
         What happened?
       </Text>
       <View style={styles.reasons}>
@@ -102,7 +102,7 @@ export default function DeliveryFailScreen() {
         disabled={!canReport || fail.isPending}
       />
       {fieldError ? (
-        <Text variant="caption" color={Colors.brick}>
+        <Text variant="caption" color={Colors.errorText}>
           {fieldError}
         </Text>
       ) : null}

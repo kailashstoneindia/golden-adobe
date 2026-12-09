@@ -16,14 +16,14 @@ function AddressCardComponent({
     <Pressable onPress={onPress} disabled={!onPress}>
       <Card style={isSelected ? styles.selected : undefined}>
         <Text variant="bodyMedium">{address.label}</Text>
-        <Text variant="caption" color={Colors.inkSoft} style={styles.meta}>
+        <Text variant="caption" color={Colors.textMuted} style={styles.meta}>
           {formatAddressLines(address.addressLine1, address.addressLine2)}
         </Text>
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           {address.city} {address.pincode}
         </Text>
         {address.isDefault ? (
-          <Text variant="caption" color={Colors.sage} style={styles.meta}>
+          <Text variant="caption" color={Colors.success} style={styles.meta}>
             Default
           </Text>
         ) : null}
@@ -31,14 +31,14 @@ function AddressCardComponent({
           <View style={styles.actions}>
             {onEdit ? (
               <Pressable onPress={onEdit}>
-                <Text variant="caption" color={Colors.sky}>
+                <Text variant="caption" color={Colors.primary}>
                   Edit
                 </Text>
               </Pressable>
             ) : null}
             {onDelete ? (
               <Pressable onPress={onDelete}>
-                <Text variant="caption" color={Colors.brick}>
+                <Text variant="caption" color={Colors.errorText}>
                   Delete
                 </Text>
               </Pressable>
@@ -62,7 +62,7 @@ export const AddressCard = memo(AddressCardComponent);
 const styles = StyleSheet.create({
   selected: {
     borderWidth: 1.5,
-    borderColor: Colors.navy,
+    borderColor: Colors.text,
   },
   meta: {
     marginTop: Spacing.xs,

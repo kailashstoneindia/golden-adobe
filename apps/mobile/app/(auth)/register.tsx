@@ -88,13 +88,13 @@ export default function RegisterScreen() {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.header}>
-            <BrandLogo size={72} style={styles.logo} />
+            <BrandLogo size={96} style={styles.logo} />
             <Text variant="label">Almost there</Text>
             <Text variant="h1" style={styles.title}>
               Create your profile
             </Text>
-            <Text variant="body" color={Colors.inkSoft}>
-              Tell us your name and how you&apos;ll use Kailash Stones.
+            <Text variant="body" color={Colors.textMuted}>
+              Tell us your name and how you&apos;ll use Nirmaan Center.
             </Text>
           </View>
 
@@ -123,7 +123,7 @@ export default function RegisterScreen() {
           </View>
 
           {role === Role.VENDOR || role === Role.ARTISAN ? (
-            <Text variant="caption" color={Colors.inkSoft} style={styles.approvalNote}>
+            <Text variant="caption" color={Colors.textMuted} style={styles.approvalNote}>
               {role === Role.VENDOR
                 ? 'Next you will add shop details. Admin approval is required before you can list inventory.'
                 : 'Ustaad accounts need admin approval before you can take on projects.'}
@@ -131,7 +131,7 @@ export default function RegisterScreen() {
           ) : null}
 
           {error && name.trim().length >= 2 ? (
-            <Text variant="caption" color={Colors.brick} style={styles.formError}>
+            <Text variant="caption" color={Colors.errorText} style={styles.formError}>
               {error}
             </Text>
           ) : null}

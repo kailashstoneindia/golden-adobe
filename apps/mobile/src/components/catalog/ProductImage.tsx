@@ -37,7 +37,7 @@ function ProductImageComponent({
           onError={() => setHasFailed(true)}
         />
       ) : (
-        <Text variant="caption" color={Colors.subtle}>
+        <Text variant="caption" color={Colors.textSubtle}>
           {placeholderLabel}
         </Text>
       )}
@@ -50,7 +50,7 @@ export const ProductImage = memo(ProductImageComponent);
 const styles = StyleSheet.create({
   frame: {
     overflow: 'hidden',
-    backgroundColor: Colors.background,
+    backgroundColor: Colors.placeholder,
     alignItems: 'center',
     justifyContent: 'center',
   },

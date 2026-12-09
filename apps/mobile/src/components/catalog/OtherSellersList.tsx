@@ -3,7 +3,7 @@ import { memo, useCallback } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ERROR_MESSAGES } from '../../constants';
-import { Colors, Spacing } from '../../theme';
+import { Colors, Radius, Spacing } from '../../theme';
 import type {
   OtherSellersListProps,
   SelectableSellerRowProps,
@@ -40,7 +40,7 @@ function OtherSellersListComponent({
   return (
     <Card>
       <Text variant="bodyMedium">Sellers near you</Text>
-      <Text variant="caption" color={Colors.inkSoft} style={styles.meta}>
+      <Text variant="caption" color={Colors.textMuted} style={styles.meta}>
         Sorted by lowest price in your city. Select a seller to add to cart.
       </Text>
       {listings.map((listing) => (
@@ -82,7 +82,7 @@ function SellerRow({ listing, isSelected, onPress }: SellerRowProps) {
         <Text variant="bodyMedium" numberOfLines={1}>
           {listing.shopName}
         </Text>
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           {formatListingMeta(listing)}
         </Text>
       </View>
@@ -95,7 +95,7 @@ function SellersMessage({ message }: SellersMessageProps) {
   return (
     <Card>
       <Text variant="bodyMedium">Sellers near you</Text>
-      <Text variant="caption" color={Colors.inkSoft} style={styles.meta}>
+      <Text variant="caption" color={Colors.textMuted} style={styles.meta}>
         {message}
       </Text>
     </Card>
@@ -135,11 +135,15 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
     paddingVertical: Spacing.sm,
     borderTopWidth: 1,
-    borderTopColor: Colors.line,
+    borderTopColor: Colors.border,
   },
   rowSelected: {
-    backgroundColor: Colors.skyTint,
-    marginHorizontal: -Spacing.md,
+    backgroundColor: Colors.primarySoft,
+    borderWidth: 1.5,
+    borderTopWidth: 1.5,
+    borderColor: Colors.primary,
+    borderTopColor: Colors.primary,
+    borderRadius: Radius.md,
     paddingHorizontal: Spacing.md,
   },
   rowDisabled: {

@@ -47,7 +47,7 @@ export function VendorHandoverCard({ groupId }: Readonly<{ groupId: string }>) {
     return (
       <Card style={styles.card}>
         <Text variant="bodyMedium">Handed to driver</Text>
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           Recorded {formatDateTime(handedOverAt)}
         </Text>
       </Card>
@@ -57,7 +57,7 @@ export function VendorHandoverCard({ groupId }: Readonly<{ groupId: string }>) {
   return (
     <Card style={styles.card}>
       <Text variant="bodyMedium">Handing over to the driver?</Text>
-      <Text variant="caption" color={Colors.inkSoft}>
+      <Text variant="caption" color={Colors.textMuted}>
         Once ops assign a driver, record the handover when the goods leave your shop.
       </Text>
       <PhotoCaptureField
@@ -67,7 +67,7 @@ export function VendorHandoverCard({ groupId }: Readonly<{ groupId: string }>) {
         disabled={handover.isPending}
       />
       {errorMessage ? (
-        <Text variant="caption" color={Colors.brick}>
+        <Text variant="caption" color={Colors.errorText}>
           {errorMessage}
         </Text>
       ) : null}

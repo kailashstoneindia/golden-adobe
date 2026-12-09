@@ -41,7 +41,7 @@ export function BottomTabBar({ state, navigation }: BottomTabBarProps) {
             }
 
             const isFocused = state.index === routeIndex;
-            const color = isFocused ? Colors.tangerine : Colors.subtle;
+            const color = isFocused ? Colors.primary : Colors.textMuted;
 
             const onPress = () => {
               const event = navigation.emit({
@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
   wrapper: {
     backgroundColor: Colors.white,
     borderTopWidth: 1,
-    borderTopColor: Colors.line,
+    borderTopColor: Colors.border,
   },
   safeArea: {
     backgroundColor: Colors.white,
@@ -99,10 +99,8 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   label: {
-    fontFamily: FontFamily.dmMono.regular,
-    fontSize: 9.5,
-    lineHeight: 12,
-    letterSpacing: 0.2,
-    textTransform: 'uppercase',
+    fontFamily: FontFamily.inter.medium,
+    fontSize: 11,
+    lineHeight: 14,
   },
 });

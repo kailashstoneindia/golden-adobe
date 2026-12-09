@@ -102,12 +102,12 @@ export default function CatalogSyncScreen() {
     <Screen edges={['top']}>
       <View style={styles.root}>
         <Pressable onPress={() => router.back()} hitSlop={8}>
-          <Text variant="bodyMedium" color={Colors.sky}>
+          <Text variant="bodyMedium" color={Colors.primary}>
             ‹ Back
           </Text>
         </Pressable>
         <Text variant="h1">Sync catalog</Text>
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Download a pre-filled sheet, fill prices and stock, then upload. Do not create products
           from scratch.
         </Text>
@@ -119,12 +119,12 @@ export default function CatalogSyncScreen() {
               {categories.length > 0 ? (
                 <View style={styles.categoryActions}>
                   <Pressable onPress={handleSelectAllCategories}>
-                    <Text variant="caption" color={Colors.tangerine}>
+                    <Text variant="caption" color={Colors.primary}>
                       Select all
                     </Text>
                   </Pressable>
                   <Pressable onPress={handleClearCategories}>
-                    <Text variant="caption" color={Colors.inkSoft}>
+                    <Text variant="caption" color={Colors.textMuted}>
                       Clear
                     </Text>
                   </Pressable>
@@ -139,7 +139,7 @@ export default function CatalogSyncScreen() {
               onToggle={handleToggleCategory}
             />
             {selectedCategoryIds.length > 0 ? (
-              <Text variant="caption" color={Colors.inkSoft} style={styles.countLine}>
+              <Text variant="caption" color={Colors.textMuted} style={styles.countLine}>
                 {exportCountQuery.isLoading
                   ? 'Counting rows…'
                   : `${exportCountQuery.data?.rowCount ?? 0} products in export · ${selectedCategoryIds.length} categories`}
@@ -157,7 +157,7 @@ export default function CatalogSyncScreen() {
 
           <Card>
             <Text variant="bodyMedium">2. Upload filled sheet</Text>
-            <Text variant="caption" color={Colors.inkSoft} style={styles.meta}>
+            <Text variant="caption" color={Colors.textMuted} style={styles.meta}>
               Upload the completed .xlsx file. Matches may need confirmation.
             </Text>
             <Button
@@ -171,16 +171,14 @@ export default function CatalogSyncScreen() {
             />
             {lastUploadResult ? (
               <View style={styles.resultBox}>
-                <Text variant="caption" color={Colors.inkSoft}>
+                <Text variant="caption" color={Colors.textMuted}>
                   Linked {lastUploadResult.linkedCount} · Pending{' '}
                   {lastUploadResult.pendingConfirmationCount} · Review{' '}
                   {lastUploadResult.needsReviewCount} · Rejected {lastUploadResult.rejectedCount}
                 </Text>
                 {lastUploadResult.pendingConfirmationCount > 0 ? (
                   <Pressable onPress={() => router.push(ROUTES.screens.pendingConfirmations)}>
-                    <Text variant="label" color={Colors.tangerine}>
-                      Review pending matches
-                    </Text>
+                    <Text variant="link">Review pending matches</Text>
                   </Pressable>
                 ) : null}
               </View>
@@ -189,7 +187,7 @@ export default function CatalogSyncScreen() {
 
           <Card>
             <Text variant="bodyMedium">3. Review matches</Text>
-            <Text variant="caption" color={Colors.inkSoft} style={styles.meta}>
+            <Text variant="caption" color={Colors.textMuted} style={styles.meta}>
               {(pendingQuery.data?.length ?? 0) > 0
                 ? `${pendingQuery.data?.length} listing(s) waiting for confirmation`
                 : 'No pending matches right now'}
@@ -203,12 +201,12 @@ export default function CatalogSyncScreen() {
           </Card>
 
           {actionMessage ? (
-            <Text variant="caption" color={Colors.sage}>
+            <Text variant="caption" color={Colors.success}>
               {actionMessage}
             </Text>
           ) : null}
           {actionError ? (
-            <Text variant="caption" color={Colors.brick}>
+            <Text variant="caption" color={Colors.errorText}>
               {actionError}
             </Text>
           ) : null}
@@ -234,18 +232,18 @@ function CategoryPickerBody({
   onToggle,
 }: CategoryPickerBodyProps) {
   if (isLoading) {
-    return <ActivityIndicator color={Colors.tangerine} style={styles.meta} />;
+    return <ActivityIndicator color={Colors.primary} style={styles.meta} />;
   }
   if (isError) {
     return (
-      <Text variant="caption" color={Colors.brick} style={styles.meta}>
+      <Text variant="caption" color={Colors.errorText} style={styles.meta}>
         {ERROR_MESSAGES.vendorCategoriesFailed}
       </Text>
     );
   }
   if (categories.length === 0) {
     return (
-      <Text variant="caption" color={Colors.inkSoft} style={styles.meta}>
+      <Text variant="caption" color={Colors.textMuted} style={styles.meta}>
         {ERROR_MESSAGES.vendorCategoriesEmpty}
       </Text>
     );
@@ -261,7 +259,7 @@ function CategoryPickerBody({
             style={[styles.categoryChip, isSelected ? styles.categoryChipActive : null]}
             onPress={() => onToggle(category.categoryId)}
           >
-            <Text variant="caption" color={isSelected ? Colors.white : Colors.ink}>
+            <Text variant="caption" color={isSelected ? Colors.white : Colors.text}>
               {category.name}
             </Text>
           </Pressable>
@@ -331,13 +329,13 @@ const styles = StyleSheet.create({
   categoryChip: {
     borderRadius: Radius.full,
     borderWidth: 1,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     backgroundColor: Colors.white,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
   },
   categoryChipActive: {
-    backgroundColor: Colors.navy,
-    borderColor: Colors.navy,
+    backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
   },
 });

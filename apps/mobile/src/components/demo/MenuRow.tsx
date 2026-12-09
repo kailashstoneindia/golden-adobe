@@ -15,10 +15,10 @@ export function MenuRow({ label, onPress, destructive, disabled }: MenuRowProps)
     <Pressable onPress={onPress} disabled={disabled}>
       <Card style={styles.card}>
         <View style={styles.row}>
-          <Text variant="bodyMedium" color={destructive ? Colors.brick : undefined}>
+          <Text variant="bodyMedium" color={destructive ? Colors.errorText : undefined}>
             {label}
           </Text>
-          <Text variant="bodyMedium" color={Colors.subtle}>
+          <Text variant="bodyMedium" color={Colors.textSubtle}>
             ›
           </Text>
         </View>

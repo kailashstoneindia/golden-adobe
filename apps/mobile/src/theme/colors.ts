@@ -1,56 +1,49 @@
 /**
- * Kailash Stones color tokens.
+ * Nirmaan Center color tokens: the Terracotta & Warm Stone theme the client
+ * signed off. Single source of truth for color; components reference these
+ * tokens and never hardcode hex values.
  *
- * Derived from the brand mark — "Mount Kailash at first light": a deepening
- * navy sky, a tangerine sunrise catching the ridge, all grounded on a warm
- * stone-cream canvas rather than stark white.
- *
- * These are the single source of truth for color. Components must reference
- * these tokens and never hardcode hex values.
+ * Brand rules:
+ * - Full-screen backgrounds are `canvas`.
+ * - Product tiles, category cards and sheets are `surface` with a `border` edge.
+ * - `primary` is only for action buttons and active icons, never decoration.
+ * - Errors use `error`/`errorText` with an icon and words, so they never read
+ *   as a brand button.
  */
 export const Colors = {
-  // Brand primaries
-  tangerine: '#D9531E',
-  ember: '#B23E14',
-  tangerineTint: '#F6D9C4',
+  // Brand (terracotta)
+  primary: '#B33927',
+  primaryDark: '#8C2617',
+  primarySoft: '#FDEEEB',
 
-  // Blue scale
-  navy: '#0F2B52',
-  navySoft: '#1B3F6E',
-  navyMid: '#173A66',
-  ridgeSilhouette: '#0C1F3B',
-  sky: '#2D6CB4',
-  skyTint: '#DCEAF7',
-
-  // Neutrals
-  cream: '#FAF5EC',
-  background: '#EFE8DC',
+  // Surfaces
+  canvas: '#FAF8F5',
+  surface: '#FFFFFF',
   white: '#FFFFFF',
-  ink: '#221F1B',
-  inkSoft: '#6B6258',
-  line: '#E7DDD0',
-  subtle: '#B7AE9F',
+  border: '#E2E8F0',
+  /** Image and avatar placeholders. */
+  placeholder: '#F1EDE7',
+  /** Neutral chips and quiet status pills. */
+  neutralSoft: '#F1F5F9',
 
-  // Semantic
-  sage: '#5B8C5E',
-  sageTint: '#E1ECE0',
-  brick: '#B23A2E',
-  brickTint: '#F3DEDB',
+  // Text
+  text: '#1E293B',
+  textMuted: '#64748B',
+  /** Placeholders and disabled labels only; too light for body text. */
+  textSubtle: '#94A3B8',
 
-  // Category tile tints (home screen grid)
-  categoryElectricalBg: '#FEE9DC',
-  categoryStonesBg: '#EDE9FE',
-  categorySanitaryBg: '#D1FAE5',
-  categoryPaintsBg: '#FEF3C7',
-  categoryHardwareBg: '#FCE7F3',
-  categoryStonesIcon: '#7C3AED',
-  categorySanitaryIcon: '#059669',
-  categoryPaintsIcon: '#D97706',
-  categoryHardwareIcon: '#DB2777',
+  // Accent (amber): Verified Ustaad and other badges. Text on solid amber is
+  // `text`; amber-coloured text uses `accentText` on `accentSoft`.
+  accent: '#D97706',
+  accentSoft: '#FEF3C7',
+  accentText: '#92400E',
 
-  // Splash accents
-  lavenderMist: '#CAA6E6',
-  sunCore: '#F6A35C',
+  // Status
+  success: '#15803D',
+  successSoft: '#DCFCE7',
+  error: '#DC2626',
+  errorText: '#B91C1C',
+  errorSoft: '#FEE2E2',
 } as const;
 
 export type ColorToken = keyof typeof Colors;
