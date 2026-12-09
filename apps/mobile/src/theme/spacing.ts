@@ -12,10 +12,12 @@ export const Spacing = {
   xxxl: 32,
 } as const;
 
+// Buttons and inputs use `md`, cards and sheets `lg`.
 export const Radius = {
   sm: 10,
-  md: 14,
-  lg: 20,
+  md: 12,
+  lg: 16,
+  xl: 20,
   full: 999,
 } as const;
 

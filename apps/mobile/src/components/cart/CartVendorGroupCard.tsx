@@ -17,11 +17,11 @@ function CartVendorGroupCardComponent({
   return (
     <Card>
       <Text variant="bodyMedium">{group.shopName}</Text>
-      <Text variant="caption" color={Colors.inkSoft} style={styles.meta}>
+      <Text variant="caption" color={Colors.textMuted} style={styles.meta}>
         Subtotal {formatInr(group.subtotal)}
       </Text>
       {group.shortfall > 0 ? (
-        <Text variant="caption" color={Colors.brick} style={styles.meta}>
+        <Text variant="caption" color={Colors.errorText} style={styles.meta}>
           Add {formatInr(group.shortfall)} more from {group.shopName} to check out
         </Text>
       ) : null}
@@ -59,17 +59,17 @@ function CartLineRow({
         <Text variant="bodyMedium" numberOfLines={2}>
           {item.productName}
         </Text>
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           {item.productCode} · {formatInr(item.price)}
         </Text>
         {warning ? (
-          <Text variant="caption" color={Colors.brick}>
+          <Text variant="caption" color={Colors.errorText}>
             {warning}
           </Text>
         ) : null}
       </View>
       {isReadOnly ? (
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           Qty {item.quantity}
         </Text>
       ) : (
@@ -81,7 +81,7 @@ function CartLineRow({
             onDecrease={handleDecrease}
           />
           <Pressable onPress={handleRemove} disabled={isUpdating}>
-            <Text variant="caption" color={Colors.brick}>
+            <Text variant="caption" color={Colors.errorText}>
               Remove
             </Text>
           </Pressable>
@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
     marginTop: Spacing.md,
     paddingTop: Spacing.md,
     borderTopWidth: 1,
-    borderTopColor: Colors.line,
+    borderTopColor: Colors.border,
     gap: Spacing.sm,
   },
   lineMain: {

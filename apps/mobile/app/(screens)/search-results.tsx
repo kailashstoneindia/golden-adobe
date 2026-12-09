@@ -85,9 +85,7 @@ export default function SearchResultsScreen() {
         <View style={styles.centered}>
           <Text variant="body">{ERROR_MESSAGES.searchLocationRequired}</Text>
           <Pressable onPress={handleChangeLocation} style={styles.linkButton}>
-            <Text variant="label" color={Colors.tangerine}>
-              Set your area
-            </Text>
+            <Text variant="link">Set your area</Text>
           </Pressable>
         </View>
       </Screen>
@@ -99,12 +97,12 @@ export default function SearchResultsScreen() {
       <View style={styles.root}>
         <View style={styles.header}>
           <Pressable onPress={() => router.back()} hitSlop={8}>
-            <Text variant="bodyMedium" color={Colors.sky}>
+            <Text variant="bodyMedium" color={Colors.primary}>
               ‹ Back
             </Text>
           </Pressable>
           <Pressable onPress={handleChangeLocation} style={styles.locationChip}>
-            <Text variant="caption" color={Colors.navy}>
+            <Text variant="caption" color={Colors.text}>
               {locationLabel}
             </Text>
           </Pressable>
@@ -120,7 +118,7 @@ export default function SearchResultsScreen() {
         />
 
         {categoryLabel ? (
-          <Text variant="caption" color={Colors.inkSoft}>
+          <Text variant="caption" color={Colors.textMuted}>
             Category: {categoryLabel}
           </Text>
         ) : null}
@@ -173,7 +171,7 @@ type FilterChipRowProps = {
 function FilterChipRow({ label, options, selectedId, onSelect }: FilterChipRowProps) {
   return (
     <View style={styles.filterBlock}>
-      <Text variant="caption" color={Colors.inkSoft}>
+      <Text variant="caption" color={Colors.textMuted}>
         {label}
       </Text>
       <View style={styles.chipRow}>
@@ -185,7 +183,7 @@ function FilterChipRow({ label, options, selectedId, onSelect }: FilterChipRowPr
               style={[styles.chip, isActive ? styles.chipActive : null]}
               onPress={() => onSelect(option.id)}
             >
-              <Text variant="caption" color={isActive ? Colors.white : Colors.inkSoft}>
+              <Text variant="caption" color={isActive ? Colors.white : Colors.textMuted}>
                 {option.label}
               </Text>
             </Pressable>
@@ -220,7 +218,7 @@ function SearchResultsBody({
   if (isLoading) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator color={Colors.tangerine} />
+        <ActivityIndicator color={Colors.primary} />
       </View>
     );
   }
@@ -228,7 +226,7 @@ function SearchResultsBody({
   if (isError) {
     return (
       <View style={styles.centered}>
-        <Text variant="body" color={Colors.brick}>
+        <Text variant="body" color={Colors.errorText}>
           {ERROR_MESSAGES.searchFailed}
         </Text>
       </View>
@@ -238,7 +236,7 @@ function SearchResultsBody({
   if (hits.length === 0) {
     return (
       <View style={styles.centered}>
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           No products found in your city for this search.
         </Text>
       </View>
@@ -253,7 +251,7 @@ function SearchResultsBody({
       contentContainerStyle={styles.listContent}
       ItemSeparatorComponent={ListSeparator}
       ListHeaderComponent={
-        <Text variant="caption" color={Colors.inkSoft} style={styles.resultCount}>
+        <Text variant="caption" color={Colors.textMuted} style={styles.resultCount}>
           Showing {hits.length} of {total}
         </Text>
       }
@@ -301,7 +299,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   locationChip: {
-    backgroundColor: Colors.skyTint,
+    backgroundColor: Colors.primarySoft,
     borderRadius: 999,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.xs,
@@ -320,14 +318,14 @@ const styles = StyleSheet.create({
   chip: {
     borderRadius: Radius.full,
     borderWidth: 1,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     backgroundColor: Colors.white,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.xs + 2,
   },
   chipActive: {
-    backgroundColor: Colors.navy,
-    borderColor: Colors.navy,
+    backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
   },
   listContent: {
     paddingBottom: Spacing.xxl,

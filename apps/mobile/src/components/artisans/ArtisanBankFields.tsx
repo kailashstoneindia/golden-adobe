@@ -16,7 +16,7 @@ export function ArtisanBankFields({ values, onChange }: ArtisanBankFieldsProps) 
         autoCapitalize="words"
       />
       <View style={styles.group}>
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           Bank name
         </Text>
         <View style={styles.chips}>

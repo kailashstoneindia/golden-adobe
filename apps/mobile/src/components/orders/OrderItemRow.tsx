@@ -13,7 +13,7 @@ function OrderItemRowComponent({ item }: OrderItemRowProps) {
         <Text variant="bodyMedium" numberOfLines={2}>
           {item.productName}
         </Text>
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           {item.productCode} · Qty {item.quantity}
         </Text>
       </View>
@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
     paddingVertical: Spacing.sm,
     borderTopWidth: 1,
-    borderTopColor: Colors.line,
+    borderTopColor: Colors.border,
   },
   main: {
     flex: 1,

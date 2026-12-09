@@ -30,7 +30,7 @@ export function ArtisanDocumentCard({ profile }: ArtisanDocumentCardProps) {
   return (
     <Card style={styles.card}>
       <Text variant="bodyMedium">Verification document</Text>
-      <Text variant="caption" color={Colors.inkSoft}>
+      <Text variant="caption" color={Colors.textMuted}>
         Aadhaar card or trade licence. PDF, JPG or PNG up to 10 MB. Only admins can see it.
       </Text>
       {profile.isVerified ? (

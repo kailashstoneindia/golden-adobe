@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: Spacing.lg + 2,
     paddingTop: Spacing.lg,
-    backgroundColor: Colors.cream,
+    backgroundColor: Colors.canvas,
   },
   subtitle: {
     marginTop: Spacing.xs,

@@ -73,7 +73,7 @@ export default function ArtisanPublicProfileScreen() {
   if (profileQuery.isLoading) {
     return (
       <DemoScreen title="Ustaad" showBack>
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading profile…
         </Text>
       </DemoScreen>
@@ -127,7 +127,7 @@ export default function ArtisanPublicProfileScreen() {
             {profile.experienceYears} year{profile.experienceYears === 1 ? '' : 's'} of experience
           </Text>
         ) : null}
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           {profile.bio ?? 'This Ustaad hasn’t added a bio yet.'}
         </Text>
       </Card>
@@ -135,7 +135,7 @@ export default function ArtisanPublicProfileScreen() {
       {canHire ? (
         <>
           <Text variant="h3">Hire for a job</Text>
-          <Text variant="caption" color={Colors.inkSoft}>
+          <Text variant="caption" color={Colors.textMuted}>
             Our team reviews every request before the Ustaad is notified.
           </Text>
           {addresses.map((address) => (
@@ -164,7 +164,7 @@ export default function ArtisanPublicProfileScreen() {
             multiline
           />
           {formError ? (
-            <Text variant="caption" color={Colors.brick}>
+            <Text variant="caption" color={Colors.errorText}>
               {formError}
             </Text>
           ) : null}

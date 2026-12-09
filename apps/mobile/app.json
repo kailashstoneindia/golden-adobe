@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Kailash Stones",
+    "name": "Nirmaan Center",
     "slug": "kailash-stones",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -12,13 +12,13 @@
       "bundleIdentifier": "com.rishujawla.mobile",
       "appleTeamId": "H8876S2VKZ",
       "infoPlist": {
-        "CFBundleDisplayName": "Kailash Stones"
+        "CFBundleDisplayName": "Nirmaan Center"
       }
     },
     "android": {
       "package": "com.rishujawla.mobile",
       "adaptiveIcon": {
-        "backgroundColor": "#0F2B52",
+        "backgroundColor": "#B33927",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
@@ -39,14 +39,15 @@
         "expo-splash-screen",
         {
           "image": "./assets/splash-icon.png",
-          "backgroundColor": "#0F2B52",
+          "imageWidth": 240,
+          "backgroundColor": "#F6F4E8",
           "resizeMode": "contain"
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Allow Kailash Stones to use your location to pin your shop."
+          "locationWhenInUsePermission": "Allow Nirmaan Center to use your location to pin your shop."
         }
       ]
     ],

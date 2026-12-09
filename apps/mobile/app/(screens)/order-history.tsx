@@ -38,7 +38,7 @@ export default function OrderHistoryScreen() {
   if (ordersQuery.isLoading) {
     return (
       <DemoScreen onRefresh={refresh} title="Order history" showBack>
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading orders…
         </Text>
       </DemoScreen>

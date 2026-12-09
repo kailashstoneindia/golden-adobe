@@ -10,7 +10,7 @@ import { ORDER_VENDOR_GROUP_STATUSES } from '@golden-abode/types';
 function FulfilmentStepperComponent({ status }: FulfilmentStepperProps) {
   if (status === ORDER_VENDOR_GROUP_STATUSES.CANCELLED) {
     return (
-      <Text variant="caption" color={Colors.brick}>
+      <Text variant="caption" color={Colors.errorText}>
         Cancelled
       </Text>
     );
@@ -24,7 +24,7 @@ function FulfilmentStepperComponent({ status }: FulfilmentStepperProps) {
         <Text
           key={step}
           variant="caption"
-          color={stepIndex <= currentIndex ? Colors.navy : Colors.subtle}
+          color={stepIndex <= currentIndex ? Colors.text : Colors.textSubtle}
         >
           {stepIndex > 0 ? ' → ' : ''}
           {VENDOR_GROUP_STATUS_LABELS[step]}

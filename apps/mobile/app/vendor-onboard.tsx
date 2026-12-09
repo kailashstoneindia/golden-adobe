@@ -143,7 +143,7 @@ export default function VendorOnboardScreen() {
             <Text variant="h1" style={styles.title}>
               Tell us about your shop
             </Text>
-            <Text variant="body" color={Colors.inkSoft}>
+            <Text variant="body" color={Colors.textMuted}>
               We need your business details before an admin can review your account.
             </Text>
           </View>
@@ -162,14 +162,14 @@ export default function VendorOnboardScreen() {
                   >
                     <Text
                       variant="caption"
-                      color={isActiveStep || isCompletedStep ? Colors.white : Colors.inkSoft}
+                      color={isActiveStep || isCompletedStep ? Colors.white : Colors.textMuted}
                     >
                       {stepIndex + 1}
                     </Text>
                   </View>
                   <Text
                     variant="caption"
-                    color={isActiveStep || isCompletedStep ? Colors.navy : Colors.inkSoft}
+                    color={isActiveStep || isCompletedStep ? Colors.text : Colors.textMuted}
                     style={styles.stepLabel}
                   >
                     {stepLabel}
@@ -184,18 +184,18 @@ export default function VendorOnboardScreen() {
               <Text variant="h3">Shop details</Text>
               <TextInput
                 label="Shop name"
-                placeholder="Kailash Stones"
+                placeholder="Sharma Building Materials"
                 value={vendorForm.formValues.shopName}
                 onChangeText={(value) => vendorForm.updateField('shopName', value)}
                 autoCapitalize="words"
               />
               <Card style={styles.locationCard}>
-                <Text variant="caption" color={Colors.inkSoft}>
+                <Text variant="caption" color={Colors.textMuted}>
                   Use GPS or search by area/address to set your shop location
                 </Text>
                 <Text variant="bodyMedium">{locationLabel}</Text>
                 {coordinatesLabel ? (
-                  <Text variant="caption" color={Colors.inkSoft}>
+                  <Text variant="caption" color={Colors.textMuted}>
                     {coordinatesLabel}
                   </Text>
                 ) : null}
@@ -227,7 +227,7 @@ export default function VendorOnboardScreen() {
                   onPress={shopLocation.searchLocation}
                 />
                 {shopLocation.locationError ? (
-                  <Text variant="caption" color={Colors.brick}>
+                  <Text variant="caption" color={Colors.errorText}>
                     {shopLocation.locationError}
                   </Text>
                 ) : null}
@@ -246,7 +246,7 @@ export default function VendorOnboardScreen() {
                 onChangeText={(value) => vendorForm.updateField('minOrderValue', value)}
                 keyboardType="numeric"
               />
-              <Text variant="caption" color={Colors.inkSoft}>
+              <Text variant="caption" color={Colors.textMuted}>
                 Do you have a loading / unloading team for tiles and stone?
               </Text>
               <View style={styles.bankOptionsWrap}>
@@ -259,7 +259,7 @@ export default function VendorOnboardScreen() {
                       : null,
                   ]}
                 >
-                  <Text variant="caption" color={Colors.navy}>
+                  <Text variant="caption" color={Colors.text}>
                     Yes
                   </Text>
                 </Pressable>
@@ -272,7 +272,7 @@ export default function VendorOnboardScreen() {
                       : null,
                   ]}
                 >
-                  <Text variant="caption" color={Colors.navy}>
+                  <Text variant="caption" color={Colors.text}>
                     No
                   </Text>
                 </Pressable>
@@ -302,7 +302,7 @@ export default function VendorOnboardScreen() {
                 autoCapitalize="words"
               />
               <View style={styles.dropdownContainer}>
-                <Text variant="caption" color={Colors.inkSoft}>
+                <Text variant="caption" color={Colors.textMuted}>
                   Bank name
                 </Text>
                 <View style={styles.bankOptionsWrap}>
@@ -320,7 +320,7 @@ export default function VendorOnboardScreen() {
                       >
                         <Text
                           variant="caption"
-                          color={isSelectedBank ? Colors.navy : Colors.inkSoft}
+                          color={isSelectedBank ? Colors.text : Colors.textMuted}
                           style={styles.bankOptionText}
                         >
                           {bankName}
@@ -368,7 +368,7 @@ export default function VendorOnboardScreen() {
           ) : null}
 
           {visibleStepErrorMessage ? (
-            <Text variant="caption" color={Colors.brick} style={styles.formError}>
+            <Text variant="caption" color={Colors.errorText} style={styles.formError}>
               {visibleStepErrorMessage}
             </Text>
           ) : null}
@@ -567,14 +567,14 @@ const styles = StyleSheet.create({
     height: 30,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: Colors.white,
   },
   stepCircleActive: {
-    borderColor: Colors.navy,
-    backgroundColor: Colors.navy,
+    borderColor: Colors.primary,
+    backgroundColor: Colors.primary,
   },
   stepLabel: {
     textAlign: 'center',
@@ -592,15 +592,15 @@ const styles = StyleSheet.create({
   },
   bankOption: {
     borderWidth: 1,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     borderRadius: 999,
     paddingVertical: Spacing.xs,
     paddingHorizontal: Spacing.sm,
     backgroundColor: Colors.white,
   },
   bankOptionSelected: {
-    borderColor: Colors.navy,
-    backgroundColor: Colors.skyTint,
+    borderColor: Colors.text,
+    backgroundColor: Colors.primarySoft,
   },
   bankOptionText: {
     textAlign: 'center',

@@ -23,7 +23,7 @@ function VendorGroupListRowComponent({ group, onPress }: VendorGroupListRowProps
             variant={toGroupBadgeVariant(group.status)}
           />
         </View>
-        <Text variant="caption" color={Colors.inkSoft} style={styles.meta}>
+        <Text variant="caption" color={Colors.textMuted} style={styles.meta}>
           {formatInr(group.subtotal)} · {group.items.length} item
           {group.items.length === 1 ? '' : 's'}
         </Text>

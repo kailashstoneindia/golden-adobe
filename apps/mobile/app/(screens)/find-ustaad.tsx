@@ -65,7 +65,7 @@ export default function FindUstaadScreen() {
     >
       {filters}
       {searchQuery.isLoading ? (
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading Ustaads…
         </Text>
       ) : searchQuery.isError ? (

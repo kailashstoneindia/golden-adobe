@@ -80,14 +80,12 @@ export default function ProductsTabScreen() {
         <View style={styles.headerRow}>
           <View>
             <Text variant="h1">Products</Text>
-            <Text variant="caption" color={Colors.inkSoft}>
+            <Text variant="caption" color={Colors.textMuted}>
               Your listings, stock, and pricing
             </Text>
           </View>
           <Pressable onPress={() => router.push(ROUTES.screens.catalogSync)}>
-            <Text variant="label" color={Colors.tangerine}>
-              Sync catalog
-            </Text>
+            <Text variant="link">Sync catalog</Text>
           </Pressable>
         </View>
 
@@ -96,10 +94,10 @@ export default function ProductsTabScreen() {
             style={styles.pendingBanner}
             onPress={() => router.push(ROUTES.screens.pendingConfirmations)}
           >
-            <Text variant="bodyMedium" color={Colors.ember}>
+            <Text variant="bodyMedium" color={Colors.primaryDark}>
               {pendingCount} pending match{pendingCount === 1 ? '' : 'es'}
             </Text>
-            <Text variant="caption" color={Colors.ember}>
+            <Text variant="caption" color={Colors.primaryDark}>
               Review
             </Text>
           </Pressable>
@@ -107,10 +105,10 @@ export default function ProductsTabScreen() {
 
         {needsStockCount > 0 && statusFilter !== 'needs_stock' ? (
           <Pressable style={styles.stockBanner} onPress={() => setStatusFilter('needs_stock')}>
-            <Text variant="bodyMedium" color={Colors.navy}>
+            <Text variant="bodyMedium" color={Colors.text}>
               {needsStockCount} listing{needsStockCount === 1 ? '' : 's'} need stock
             </Text>
-            <Text variant="caption" color={Colors.navy}>
+            <Text variant="caption" color={Colors.text}>
               Fix now
             </Text>
           </Pressable>
@@ -125,7 +123,7 @@ export default function ProductsTabScreen() {
                 style={[styles.chip, isActive ? styles.chipActive : null]}
                 onPress={() => setStatusFilter(filter.id)}
               >
-                <Text variant="caption" color={isActive ? Colors.white : Colors.inkSoft}>
+                <Text variant="caption" color={isActive ? Colors.white : Colors.textMuted}>
                   {filter.label}
                 </Text>
               </Pressable>
@@ -172,7 +170,7 @@ function ProductsListBody({
   if (isLoading) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator color={Colors.tangerine} />
+        <ActivityIndicator color={Colors.primary} />
       </View>
     );
   }
@@ -180,7 +178,7 @@ function ProductsListBody({
   if (isError) {
     return (
       <View style={styles.centered}>
-        <Text variant="body" color={Colors.brick}>
+        <Text variant="body" color={Colors.errorText}>
           {ERROR_MESSAGES.vendorListingsFailed}
         </Text>
       </View>
@@ -190,13 +188,11 @@ function ProductsListBody({
   if (listings.length === 0) {
     return (
       <View style={styles.centered}>
-        <Text variant="body" color={Colors.inkSoft} style={styles.emptyText}>
+        <Text variant="body" color={Colors.textMuted} style={styles.emptyText}>
           {emptyMessage}
         </Text>
         <Pressable onPress={onSyncPress}>
-          <Text variant="label" color={Colors.tangerine}>
-            Sync catalog
-          </Text>
+          <Text variant="link">Sync catalog</Text>
         </Pressable>
       </View>
     );
@@ -214,8 +210,8 @@ function ProductsListBody({
         <RefreshControl
           refreshing={isRefreshing}
           onRefresh={onRefresh}
-          tintColor={Colors.tangerine}
-          colors={[Colors.tangerine]}
+          tintColor={Colors.primary}
+          colors={[Colors.primary]}
         />
       }
     />
@@ -277,7 +273,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: Colors.tangerineTint,
+    backgroundColor: Colors.primarySoft,
     borderRadius: Radius.md,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.md,
@@ -286,7 +282,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: Colors.skyTint,
+    backgroundColor: Colors.primarySoft,
     borderRadius: Radius.md,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.md,
@@ -299,14 +295,14 @@ const styles = StyleSheet.create({
   chip: {
     borderRadius: Radius.full,
     borderWidth: 1,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     backgroundColor: Colors.white,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.xs + 2,
   },
   chipActive: {
-    backgroundColor: Colors.navy,
-    borderColor: Colors.navy,
+    backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
   },
   listContent: {
     paddingBottom: Spacing.xxl,

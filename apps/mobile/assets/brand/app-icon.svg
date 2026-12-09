@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 112 112">
+  <!-- Nirmaan Center app icon: the roof and N from the brand logo on terracotta. Full bleed; the OS rounds the corners. -->
+  <rect width="112" height="112" fill="#B33927"/>
+  <path d="M28 56 56 32l28 24" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 82V58l30 24V58" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

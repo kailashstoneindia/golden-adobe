@@ -88,7 +88,7 @@ export default function PendingApprovalScreen() {
         </View>
 
         {isRejectedVendor ? (
-          <Text variant="body" color={Colors.inkSoft}>
+          <Text variant="body" color={Colors.textMuted}>
             Our team could not approve your shop
             {user.vendorProfile?.rejectionReason
               ? `: ${user.vendorProfile.rejectionReason}`
@@ -96,7 +96,7 @@ export default function PendingApprovalScreen() {
             Contact support if you have questions or have fixed the issue.
           </Text>
         ) : (
-          <Text variant="body" color={Colors.inkSoft}>
+          <Text variant="body" color={Colors.textMuted}>
             Your {formatRoleLabel(user.role).toLowerCase()} profile is under review. An admin will
             verify your account before you can{' '}
             {isArtisan ? 'take on jobs from customers' : 'list inventory or take on projects'}.

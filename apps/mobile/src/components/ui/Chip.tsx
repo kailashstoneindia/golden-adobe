@@ -20,7 +20,7 @@ export function Chip({ label, isSelected, onPress, disabled }: ChipProps) {
       onPress={onPress}
       style={[styles.chip, isSelected ? styles.chipSelected : null]}
     >
-      <Text variant="caption" color={isSelected ? Colors.navy : Colors.inkSoft}>
+      <Text variant="caption" color={isSelected ? Colors.white : Colors.text}>
         {label}
       </Text>
     </Pressable>
@@ -30,14 +30,16 @@ export function Chip({ label, isSelected, onPress, disabled }: ChipProps) {
 const styles = StyleSheet.create({
   chip: {
     borderWidth: 1,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     borderRadius: Radius.full,
-    paddingVertical: Spacing.xs,
-    paddingHorizontal: Spacing.sm,
-    backgroundColor: Colors.white,
+    minHeight: 36,
+    justifyContent: 'center',
+    paddingVertical: Spacing.sm,
+    paddingHorizontal: Spacing.md + 2,
+    backgroundColor: Colors.surface,
   },
   chipSelected: {
-    borderColor: Colors.navy,
-    backgroundColor: Colors.skyTint,
+    borderColor: Colors.primary,
+    backgroundColor: Colors.primary,
   },
 });

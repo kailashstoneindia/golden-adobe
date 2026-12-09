@@ -78,33 +78,33 @@ type ToastPalette = {
 function getToastPalette(variant: ToastVariant): ToastPalette {
   if (variant === 'success') {
     return {
-      background: Colors.sageTint,
-      border: Colors.sage,
-      text: Colors.ink,
-      label: Colors.sage,
+      background: Colors.successSoft,
+      border: Colors.success,
+      text: Colors.text,
+      label: Colors.success,
     };
   }
   if (variant === 'error') {
     return {
-      background: Colors.brickTint,
-      border: Colors.brick,
-      text: Colors.ink,
-      label: Colors.brick,
+      background: Colors.errorSoft,
+      border: Colors.errorText,
+      text: Colors.text,
+      label: Colors.errorText,
     };
   }
   if (variant === 'warning') {
     return {
-      background: Colors.tangerineTint,
-      border: Colors.tangerine,
-      text: Colors.ink,
-      label: Colors.ember,
+      background: Colors.primarySoft,
+      border: Colors.primary,
+      text: Colors.text,
+      label: Colors.primaryDark,
     };
   }
   return {
-    background: Colors.skyTint,
-    border: Colors.sky,
-    text: Colors.ink,
-    label: Colors.sky,
+    background: Colors.primarySoft,
+    border: Colors.primary,
+    text: Colors.text,
+    label: Colors.primary,
   };
 }
 
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.md,
-    shadowColor: Colors.ink,
+    shadowColor: Colors.text,
     shadowOpacity: 0.12,
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 4 },

@@ -11,7 +11,7 @@ export function ArtisanProfileFields({ values, onChange }: ArtisanProfileFieldsP
   return (
     <>
       <View style={styles.group}>
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           Your trade
         </Text>
         <TradeTypeChips

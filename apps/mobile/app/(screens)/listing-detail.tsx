@@ -123,19 +123,19 @@ export default function ListingDetailScreen() {
           showsVerticalScrollIndicator={false}
         >
           <Pressable onPress={() => router.back()} style={styles.backBtn} hitSlop={8}>
-            <Text variant="bodyMedium" color={Colors.sky}>
+            <Text variant="bodyMedium" color={Colors.primary}>
               ‹ Back
             </Text>
           </Pressable>
 
           <Text variant="h2">{selectedListing.productName}</Text>
-          <Text variant="caption" color={Colors.inkSoft}>
+          <Text variant="caption" color={Colors.textMuted}>
             {selectedListing.productCode}
           </Text>
 
           <Card>
             <Text variant="numeric">{formatInr(selectedListing.price)}</Text>
-            <Text variant="caption" color={Colors.inkSoft} style={styles.meta}>
+            <Text variant="caption" color={Colors.textMuted} style={styles.meta}>
               Price is set by catalog import · edit stock and status here
             </Text>
           </Card>
@@ -167,7 +167,7 @@ export default function ListingDetailScreen() {
           ) : (
             <Card>
               <Text variant="bodyMedium">Stock</Text>
-              <Text variant="caption" color={Colors.inkSoft} style={styles.meta}>
+              <Text variant="caption" color={Colors.textMuted} style={styles.meta}>
                 Paint is tinted to order — availability is controlled by status only.
               </Text>
             </Card>
@@ -184,7 +184,7 @@ export default function ListingDetailScreen() {
                     style={[styles.statusChip, isActive ? styles.statusChipActive : null]}
                     onPress={() => setSelectedStatus(status)}
                   >
-                    <Text variant="caption" color={isActive ? Colors.white : Colors.inkSoft}>
+                    <Text variant="caption" color={isActive ? Colors.white : Colors.textMuted}>
                       {formatStatusOption(status)}
                     </Text>
                   </Pressable>
@@ -202,7 +202,7 @@ export default function ListingDetailScreen() {
           </Card>
 
           {formError ? (
-            <Text variant="caption" color={Colors.brick}>
+            <Text variant="caption" color={Colors.errorText}>
               {formError}
             </Text>
           ) : null}
@@ -248,14 +248,14 @@ const styles = StyleSheet.create({
   statusChip: {
     borderRadius: Radius.full,
     borderWidth: 1,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     backgroundColor: Colors.white,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
   },
   statusChipActive: {
-    backgroundColor: Colors.navy,
-    borderColor: Colors.navy,
+    backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
   },
   empty: {
     flex: 1,

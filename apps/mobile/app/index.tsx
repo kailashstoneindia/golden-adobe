@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { router } from 'expo-router';
 
-import { RidgeSplash } from '../src/components/auth/RidgeSplash';
+import { BrandSplash } from '../src/components/auth/BrandSplash';
 import { ROUTES } from '../src/constants';
 import { useAuth } from '../src/hooks/auth';
 import { resolveAuthenticatedRoute } from '../src/utils/user';
@@ -24,7 +24,7 @@ export default function EntryScreen() {
   }, [isAuthenticated, isHydrated, showSplash, user]);
 
   if (showSplash || !isHydrated) {
-    return <RidgeSplash />;
+    return <BrandSplash />;
   }
 
   return null;

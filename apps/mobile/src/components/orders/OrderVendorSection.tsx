@@ -16,10 +16,10 @@ function OrderVendorSectionComponent({ group }: OrderVendorSectionProps) {
       {group.items.map((item) => (
         <OrderItemRow key={item.id} item={item} />
       ))}
-      <Text variant="caption" color={Colors.inkSoft} style={styles.meta}>
+      <Text variant="caption" color={Colors.textMuted} style={styles.meta}>
         Subtotal {formatInr(group.subtotal)}
       </Text>
-      <Text variant="caption" color={Colors.inkSoft}>
+      <Text variant="caption" color={Colors.textMuted}>
         Loading / unloading {formatInr(group.loadingUnloadingFee)}
       </Text>
     </Card>
