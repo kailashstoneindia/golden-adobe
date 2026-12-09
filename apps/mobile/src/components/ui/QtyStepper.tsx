@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     height: 32,
     borderRadius: Radius.sm,
     borderWidth: 1,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: Colors.white,

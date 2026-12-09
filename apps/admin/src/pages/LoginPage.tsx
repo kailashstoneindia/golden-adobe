@@ -14,30 +14,10 @@ export function AuthBrandPanel({ eyebrow, copy }: { eyebrow: string; copy: strin
   return (
     <section className={styles.authBrandPanel}>
       <div className={styles.authBrandContent}>
+        <img src="/nirmaan-logo.png" alt="Nirmaan Center logo" className={styles.authLogo} />
         <p className={styles.authEyebrow}>{eyebrow}</p>
-        <h1 className={styles.authBrandTitle}>Kailash Stones</h1>
+        <h1 className={styles.authBrandTitle}>Nirmaan Center</h1>
         <p className={styles.authBrandCopy}>{copy}</p>
-      </div>
-      <div className={styles.authRidge} aria-hidden="true">
-        <svg viewBox="0 0 300 140" preserveAspectRatio="none">
-          <defs>
-            <radialGradient id="authSunGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="var(--color-sun)" />
-              <stop offset="55%" stopColor="var(--color-tangerine)" />
-              <stop offset="100%" stopColor="var(--color-tangerine)" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          <circle cx="180" cy="40" r="38" fill="url(#authSunGlow)" />
-          <polygon
-            points="0,140 0,95 40,60 75,90 110,35 150,70 190,20 230,55 265,30 300,75 300,140"
-            fill="var(--color-ridge)"
-          />
-          <polygon
-            points="110,35 150,70 190,20 200,40 150,80 120,55"
-            fill="var(--color-tangerine)"
-            opacity="0.85"
-          />
-        </svg>
       </div>
     </section>
   );
@@ -115,7 +95,7 @@ export function LoginPage() {
                   setEmail(event.target.value);
                   setErrorMessage(null);
                 }}
-                placeholder="admin@kailashstones.com"
+                placeholder="admin@nirmaancenter.com"
               />
             </div>
             <div className={styles.authField}>

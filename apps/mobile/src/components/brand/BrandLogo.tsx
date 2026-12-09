@@ -7,40 +7,48 @@ import {
   type ViewStyle,
 } from 'react-native';
 
+import { Colors, Radius } from '../../theme';
+
 // No *.png module declarations exist in this project; `require` is the working
 // pattern Metro/Expo expects for static image assets here, `import` fails
 // type-check without one.
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const logoMark = require('../../../assets/logo-mark.png');
+const nirmaanLogo = require('../../../assets/nirmaan-logo.png');
 
 export interface BrandLogoProps {
-  /** Logo width in density-independent pixels. Height scales with aspect ratio. */
+  /** Logo width in density-independent pixels; the logo is square. */
   size?: number;
   style?: StyleProp<ViewStyle>;
   imageStyle?: StyleProp<ImageStyle>;
 }
 
 /**
- * Kailash Stones logo mark — mountain ridge with tangerine sunrise.
- * Used on splash, login, and other branded surfaces.
+ * The Nirmaan Center logo (roof, N and peacock feather, with the English and
+ * Hindi name). Its artwork sits on an off-white ground, so it is framed in a
+ * white bordered tile on the warm canvas, as in the approved brand board.
  */
 export function BrandLogo({ size = 120, style, imageStyle }: BrandLogoProps) {
   return (
-    <View style={[styles.wrap, { width: size, height: size }, style]}>
+    <View style={[styles.tile, { width: size, height: size }, style]}>
       <Image
-        source={logoMark}
+        source={nirmaanLogo}
         style={[styles.image, imageStyle]}
-        resizeMode="contain"
-        accessibilityLabel="Kailash Stones logo"
+        resizeMode="cover"
+        accessibilityLabel="Nirmaan Center logo"
       />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: {
+  tile: {
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
+    borderRadius: Radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    backgroundColor: Colors.white,
   },
   image: {
     width: '100%',

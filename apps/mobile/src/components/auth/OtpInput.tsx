@@ -47,7 +47,7 @@ export function OtpInput({ value, onChange, error }: OtpInputProps) {
         caretHidden
       />
       {error ? (
-        <Text variant="caption" color={Colors.brick} style={styles.error}>
+        <Text variant="caption" color={Colors.errorText} style={styles.error}>
           {error}
         </Text>
       ) : null}
@@ -66,17 +66,17 @@ const styles = StyleSheet.create({
     aspectRatio: 0.85,
     maxWidth: 48,
     borderWidth: 1.5,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     borderRadius: Radius.sm,
     backgroundColor: Colors.white,
     alignItems: 'center',
     justifyContent: 'center',
   },
   boxActive: {
-    borderColor: Colors.sky,
+    borderColor: Colors.primary,
   },
   boxError: {
-    borderColor: Colors.brick,
+    borderColor: Colors.errorText,
   },
   hiddenInput: {
     position: 'absolute',

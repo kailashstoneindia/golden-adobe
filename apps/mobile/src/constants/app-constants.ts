@@ -13,7 +13,7 @@ export const APP_CONSTANTS = {
   hireRequestsStaleTimeMs: 15_000,
   orderPaymentPollIntervalMs: 2_000,
   orderPaymentPollMaxAttempts: 30,
-  checkoutMerchantName: 'Kailash Stones',
+  checkoutMerchantName: 'Nirmaan Center',
   // The Checkout sheet closes this long before the order's payment hold runs
   // out, and is not opened at all with less than the minimum left (decision 0054).
   paymentSheetCloseBufferSeconds: 60,

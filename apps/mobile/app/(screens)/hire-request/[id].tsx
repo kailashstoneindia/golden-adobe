@@ -53,7 +53,7 @@ export default function HireRequestDetailScreen() {
   if (requestQuery.isLoading) {
     return (
       <DemoScreen title="Hire request" showBack>
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading…
         </Text>
       </DemoScreen>
@@ -140,19 +140,19 @@ function HireRequestDetail({
       />
 
       <Card style={styles.card}>
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           Site address
         </Text>
         <Text variant="body">{request.addressText}</Text>
         {request.notes ? (
           <>
-            <Text variant="caption" color={Colors.inkSoft} style={styles.sectionGap}>
+            <Text variant="caption" color={Colors.textMuted} style={styles.sectionGap}>
               Job notes
             </Text>
             <Text variant="body">{request.notes}</Text>
           </>
         ) : null}
-        <Text variant="caption" color={Colors.inkSoft} style={styles.sectionGap}>
+        <Text variant="caption" color={Colors.textMuted} style={styles.sectionGap}>
           {buildTimelineText(request)}
         </Text>
       </Card>
@@ -160,12 +160,12 @@ function HireRequestDetail({
       {isArtisan && request.customerPhone ? <CustomerContactCard request={request} /> : null}
 
       {isPendingReview && !isArtisan ? (
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           Our team is reviewing this request. The Ustaad is notified once it is approved.
         </Text>
       ) : null}
       {status === 'PENDING_ARTISAN_RESPONSE' && !isArtisan ? (
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           Approved. Waiting for the Ustaad to accept
           {request.artisanResponseDueAt
             ? ` (by ${formatDateTime(request.artisanResponseDueAt)})`
@@ -182,7 +182,7 @@ function HireRequestDetail({
             {isArtisan ? 'You declined this job' : 'The Ustaad declined this job'}
           </Text>
           {request.artisanDeclineReason ? (
-            <Text variant="body" color={Colors.inkSoft}>
+            <Text variant="body" color={Colors.textMuted}>
               {request.artisanDeclineReason}
             </Text>
           ) : null}
@@ -198,7 +198,7 @@ function HireRequestDetail({
       {status === 'EXPIRED' ? (
         <Card style={styles.card}>
           <Text variant="bodyMedium">Request expired</Text>
-          <Text variant="body" color={Colors.inkSoft}>
+          <Text variant="body" color={Colors.textMuted}>
             {isArtisan
               ? 'You did not respond within 48 hours, so this request closed.'
               : 'The Ustaad did not respond within 48 hours. You can send a request to another Ustaad.'}
@@ -215,7 +215,7 @@ function HireRequestDetail({
       {status === 'ADMIN_REJECTED' && request.adminRejectReason ? (
         <Card style={styles.card}>
           <Text variant="bodyMedium">Request not approved</Text>
-          <Text variant="body" color={Colors.inkSoft}>
+          <Text variant="body" color={Colors.textMuted}>
             {request.adminRejectReason}
           </Text>
         </Card>
@@ -223,7 +223,7 @@ function HireRequestDetail({
       {status === 'CANCELLED' && request.cancelReason ? (
         <Card style={styles.card}>
           <Text variant="bodyMedium">Cancelled</Text>
-          <Text variant="body" color={Colors.inkSoft}>
+          <Text variant="body" color={Colors.textMuted}>
             {request.cancelReason}
           </Text>
         </Card>
@@ -249,7 +249,7 @@ function HireRequestDetail({
       {!isArtisan && isBookingAttributable(status) ? (
         <Card style={styles.card}>
           <Text variant="bodyMedium">Buying materials for this job?</Text>
-          <Text variant="caption" color={Colors.inkSoft}>
+          <Text variant="caption" color={Colors.textMuted}>
             Choose Job {shortId(request.id)} at checkout to link your order to this Ustaad.
           </Text>
           <Button
@@ -304,7 +304,7 @@ function CustomerContactCard({ request }: Readonly<{ request: ArtisanHireRequest
   };
   return (
     <Card style={styles.card}>
-      <Text variant="caption" color={Colors.inkSoft}>
+      <Text variant="caption" color={Colors.textMuted}>
         Customer
       </Text>
       {request.customerName ? <Text variant="bodyMedium">{request.customerName}</Text> : null}
@@ -314,7 +314,7 @@ function CustomerContactCard({ request }: Readonly<{ request: ArtisanHireRequest
         accessibilityLabel={`Call ${phone}`}
         hitSlop={8}
       >
-        <Text variant="body" color={Colors.sky}>
+        <Text variant="body" color={Colors.primary}>
           Call {phone}
         </Text>
       </Pressable>
@@ -368,7 +368,7 @@ function ArtisanResponseCard({ request }: Readonly<{ request: ArtisanHireRequest
   return (
     <Card style={styles.card}>
       <Text variant="bodyMedium">New job request</Text>
-      <Text variant="caption" color={Colors.inkSoft}>
+      <Text variant="caption" color={Colors.textMuted}>
         {dueAt
           ? `Accept or decline by ${formatDateTime(dueAt)}${timeLeft ? ` · ${timeLeft}` : ''}.`
           : 'Accept or decline this job.'}
@@ -465,11 +465,11 @@ function EstimatesSection({
               {estimate.estimatedDays} day{estimate.estimatedDays === 1 ? '' : 's'}
             </Text>
             {estimate.note ? (
-              <Text variant="body" color={Colors.inkSoft}>
+              <Text variant="body" color={Colors.textMuted}>
                 {estimate.note}
               </Text>
             ) : null}
-            <Text variant="caption" color={Colors.inkSoft}>
+            <Text variant="caption" color={Colors.textMuted}>
               Added {formatShortDate(estimate.createdAt)}
             </Text>
           </Card>
@@ -493,7 +493,7 @@ function EstimatesSection({
             onChangeText={setNote}
           />
           {formError ? (
-            <Text variant="caption" color={Colors.brick}>
+            <Text variant="caption" color={Colors.errorText}>
               {formError}
             </Text>
           ) : null}

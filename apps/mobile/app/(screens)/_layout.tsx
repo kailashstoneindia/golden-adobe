@@ -7,7 +7,7 @@ export default function ScreensLayout() {
     <Stack
       screenOptions={{
         headerShown: false,
-        contentStyle: { backgroundColor: Colors.cream },
+        contentStyle: { backgroundColor: Colors.canvas },
         animation: 'slide_from_right',
       }}
     />

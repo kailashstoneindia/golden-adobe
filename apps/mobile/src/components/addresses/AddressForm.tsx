@@ -88,19 +88,19 @@ const styles = StyleSheet.create({
     height: 22,
     borderRadius: 6,
     borderWidth: 1.5,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     backgroundColor: Colors.white,
     alignItems: 'center',
     justifyContent: 'center',
   },
   checkboxChecked: {
-    borderColor: Colors.navy,
-    backgroundColor: Colors.navy,
+    borderColor: Colors.primary,
+    backgroundColor: Colors.primary,
   },
   actions: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
     gap: Spacing.sm,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
   },
 });

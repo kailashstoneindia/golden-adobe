@@ -164,7 +164,7 @@ export default function ArtisanTeamScreen() {
           />
         </View>
         {formError ? (
-          <Text variant="caption" color={Colors.brick}>
+          <Text variant="caption" color={Colors.errorText}>
             {formError}
           </Text>
         ) : null}
@@ -179,7 +179,7 @@ export default function ArtisanTeamScreen() {
       </Card>
 
       {profileQuery.isLoading ? (
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading team…
         </Text>
       ) : team.length === 0 ? (
@@ -189,17 +189,17 @@ export default function ArtisanTeamScreen() {
           <Card key={member.id} style={styles.memberCard}>
             <View style={styles.memberText}>
               <Text variant="bodyMedium">{member.name ?? 'Unnamed member'}</Text>
-              <Text variant="caption" color={Colors.inkSoft}>
+              <Text variant="caption" color={Colors.textMuted}>
                 {[member.roleOnTeam, member.phone].filter(Boolean).join(' · ') || 'No details'}
               </Text>
               {member.documentUrl ? (
-                <Text variant="caption" color={Colors.sage}>
+                <Text variant="caption" color={Colors.success}>
                   ID document on file
                 </Text>
               ) : null}
             </View>
             <Pressable onPress={() => handleEdit(member)} hitSlop={8}>
-              <Text variant="caption" color={Colors.sky}>
+              <Text variant="caption" color={Colors.primary}>
                 Edit
               </Text>
             </Pressable>
@@ -208,7 +208,7 @@ export default function ArtisanTeamScreen() {
               disabled={removeMember.isPending}
               hitSlop={8}
             >
-              <Text variant="caption" color={Colors.brick}>
+              <Text variant="caption" color={Colors.errorText}>
                 Remove
               </Text>
             </Pressable>

@@ -20,7 +20,7 @@ function OrderListRowComponent({ order, onPress }: OrderListRowProps) {
           <Text variant="bodyMedium">Order {order.id.slice(0, 8)}</Text>
           <Badge label={ORDER_STATUS_LABELS[order.status]} variant={toBadgeVariant(order.status)} />
         </View>
-        <Text variant="caption" color={Colors.inkSoft} style={styles.meta}>
+        <Text variant="caption" color={Colors.textMuted} style={styles.meta}>
           {formatInr(order.grandTotal)} · {order.vendorGroups.length} shop
           {order.vendorGroups.length === 1 ? '' : 's'}
         </Text>

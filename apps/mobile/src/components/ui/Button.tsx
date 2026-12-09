@@ -26,9 +26,9 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
 }
 
 /**
- * Themed button supporting the four design-system variants. Uses Poppins 600
- * for the label. Shadows are applied per-platform (elevation on Android,
- * shadow* props on iOS) since RN does not share a shadow API across platforms.
+ * Themed button supporting the four design-system variants: flat terracotta
+ * primary, terracotta outline secondary, quiet text ghost. Poppins 600 label;
+ * at least 52 px tall for comfortable tapping.
  */
 export function Button({
   variant = 'primary',
@@ -49,7 +49,6 @@ export function Button({
       style={({ pressed }) => [
         styles.base,
         containerStyles[effectiveVariant],
-        effectiveVariant === 'primary' && shadow,
         fullWidth && styles.fullWidth,
         pressed && !isDisabled && pressedStyles[effectiveVariant],
         style,
@@ -70,7 +69,8 @@ export function Button({
 const styles = StyleSheet.create({
   base: {
     borderRadius: Radius.md,
-    paddingVertical: Spacing.md + 2,
+    minHeight: 52,
+    paddingVertical: Spacing.md,
     paddingHorizontal: Spacing.xxl,
     alignItems: 'center',
     justifyContent: 'center',
@@ -92,29 +92,30 @@ const styles = StyleSheet.create({
 
 const containerStyles = StyleSheet.create({
   primary: {
-    backgroundColor: Colors.tangerine,
+    backgroundColor: Colors.primary,
   },
   secondary: {
-    backgroundColor: 'transparent',
+    backgroundColor: Colors.surface,
     borderWidth: 1.5,
-    borderColor: Colors.navy,
+    borderColor: Colors.primary,
   },
   ghost: {
     backgroundColor: 'transparent',
+    minHeight: 44,
     paddingVertical: Spacing.sm,
     paddingHorizontal: Spacing.xs,
   },
   disabled: {
-    backgroundColor: Colors.cream,
+    backgroundColor: Colors.border,
   },
 });
 
 const pressedStyles = StyleSheet.create({
   primary: {
-    backgroundColor: Colors.ember,
+    backgroundColor: Colors.primaryDark,
   },
   secondary: {
-    backgroundColor: Colors.skyTint,
+    backgroundColor: Colors.primarySoft,
   },
   ghost: {
     opacity: 0.6,
@@ -127,26 +128,12 @@ const labelStyles = StyleSheet.create({
     color: Colors.white,
   },
   secondary: {
-    color: Colors.navy,
+    color: Colors.primary,
   },
   ghost: {
-    color: Colors.inkSoft,
-    textDecorationLine: 'underline',
+    color: Colors.textMuted,
   },
   disabled: {
-    color: Colors.subtle,
+    color: Colors.textMuted,
   },
-});
-
-const shadow = Platform.select<ViewStyle>({
-  ios: {
-    shadowColor: Colors.tangerine,
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.32,
-    shadowRadius: 14,
-  },
-  android: {
-    elevation: 4,
-  },
-  default: {},
 });

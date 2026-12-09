@@ -52,7 +52,7 @@ export function DemoScreen({
       <View style={styles.root}>
         {showBack ? (
           <Pressable onPress={() => router.back()} style={styles.backBtn} hitSlop={8}>
-            <Text variant="bodyMedium" color={Colors.sky}>
+            <Text variant="bodyMedium" color={Colors.primary}>
               ‹ Back
             </Text>
           </Pressable>
@@ -72,8 +72,8 @@ export function DemoScreen({
               <RefreshControl
                 refreshing={isRefreshing}
                 onRefresh={handleRefresh}
-                tintColor={Colors.navy}
-                colors={[Colors.navy]}
+                tintColor={Colors.primary}
+                colors={[Colors.primary]}
               />
             ) : undefined
           }
@@ -82,7 +82,7 @@ export function DemoScreen({
             {title}
           </Text>
           {subtitle ? (
-            <Text variant="caption" color={Colors.inkSoft} style={styles.subtitle}>
+            <Text variant="caption" color={Colors.textMuted} style={styles.subtitle}>
               {subtitle}
             </Text>
           ) : null}
@@ -98,7 +98,7 @@ export function DemoScreen({
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: Colors.cream,
+    backgroundColor: Colors.canvas,
   },
   backBtn: {
     paddingHorizontal: Spacing.lg + 2,
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.lg,
     backgroundColor: Colors.white,
     borderTopWidth: 1,
-    borderTopColor: Colors.line,
+    borderTopColor: Colors.border,
     gap: Spacing.md,
   },
 });

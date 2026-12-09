@@ -27,14 +27,14 @@ function VendorListingCardComponent({ listing, onPress }: VendorListingCardProps
         <Text variant="bodyMedium" numberOfLines={2}>
           {listing.productName}
         </Text>
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           {listing.productCode}
           {listing.vendorSku ? ` · SKU ${listing.vendorSku}` : ''}
         </Text>
         <Text variant="numericSm" style={styles.price}>
           {formatInr(listing.price)}
         </Text>
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           {formatListingQuantity(listing.quantityAvailable, listing.isPaint)}
         </Text>
       </View>
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
     backgroundColor: Colors.white,
     borderWidth: 1,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     borderRadius: Radius.md,
     padding: Spacing.md,
   },

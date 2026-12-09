@@ -1,5 +1,5 @@
 export const APP_CONSTANTS = {
-  appName: 'Kailash Stones Admin',
+  appName: 'Nirmaan Center Admin',
   defaultPageSize: 20,
   staleTimeMs: 30_000,
   statsStaleTimeMs: 60_000,

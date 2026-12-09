@@ -24,13 +24,13 @@ function SearchProductCardComponent({ product, onPress }: SearchProductCardProps
         <Text variant="bodyMedium" numberOfLines={2}>
           {product.name}
         </Text>
-        <Text variant="caption" color={Colors.inkSoft} numberOfLines={1}>
+        <Text variant="caption" color={Colors.textMuted} numberOfLines={1}>
           {product.brand ?? 'Unbranded'} · {formatCategoryPath(product.categoryPath)}
         </Text>
         <Text variant="numericSm" style={styles.price}>
           {formatInr(product.price)}
         </Text>
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           {formatVendorCount(product.vendorCount)}
         </Text>
       </View>
@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
     backgroundColor: Colors.white,
     borderWidth: 1,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     borderRadius: Radius.md,
     padding: Spacing.md,
   },

@@ -36,14 +36,14 @@ export const PhoneInput = forwardRef<RNTextInput, PhoneInputProps>(function Phon
           value={value}
           onChangeText={onChangeText}
           placeholder={placeholder}
-          placeholderTextColor={Colors.subtle}
+          placeholderTextColor={Colors.textSubtle}
           keyboardType="phone-pad"
           maxLength={10}
           style={[styles.input, error ? styles.inputError : null]}
         />
       </View>
       {error ? (
-        <Text variant="caption" color={Colors.brick} style={styles.error}>
+        <Text variant="caption" color={Colors.errorText} style={styles.error}>
           {error}
         </Text>
       ) : null}
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
   },
   label: {
     marginBottom: Spacing.xs + 2,
-    color: Colors.inkSoft,
+    color: Colors.textMuted,
     fontFamily: FontFamily.inter.semibold,
     fontSize: 12,
   },
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
   prefix: {
     width: 54,
     borderWidth: 1.5,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     borderRadius: Radius.sm,
     backgroundColor: Colors.white,
     alignItems: 'center',
@@ -78,21 +78,21 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     borderWidth: 1.5,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     borderRadius: Radius.sm,
     backgroundColor: Colors.white,
     paddingVertical: Spacing.md,
     paddingHorizontal: Spacing.md + 2,
     fontFamily: FontFamily.inter.regular,
     fontSize: 15,
-    color: Colors.ink,
+    color: Colors.text,
     ...Platform.select({
       android: { includeFontPadding: false, textAlignVertical: 'center' as const },
       default: {},
     }),
   },
   inputError: {
-    borderColor: Colors.brick,
+    borderColor: Colors.errorText,
   },
   error: {
     marginTop: Spacing.xs + 2,

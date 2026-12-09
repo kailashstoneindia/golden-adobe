@@ -26,7 +26,7 @@ export default function BrowseTabScreen() {
     <Screen edges={['top']}>
       <View style={styles.root}>
         <Text variant="h1">Browse</Text>
-        <Text variant="caption" color={Colors.inkSoft} style={styles.subtitle}>
+        <Text variant="caption" color={Colors.textMuted} style={styles.subtitle}>
           Search materials from local vendors
         </Text>
 
@@ -35,9 +35,7 @@ export default function BrowseTabScreen() {
         </View>
 
         <Pressable onPress={handleLocationPress}>
-          <Text variant="label" color={Colors.tangerine}>
-            Area: {locationLabel}
-          </Text>
+          <Text variant="link">Area: {locationLabel}</Text>
         </Pressable>
 
         <Text variant="h3" style={styles.sectionTitle}>

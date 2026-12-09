@@ -9,7 +9,11 @@ import {
 
 import { Colors, FontFamily, Radius, Spacing } from '../../theme';
 
-export type BadgeVariant = 'pending' | 'success' | 'info' | 'error';
+/**
+ * pending: waiting on someone (amber); info: in progress (terracotta tint);
+ * success, error; neutral: quiet facts; verified: solid amber, Verified Ustaad.
+ */
+export type BadgeVariant = 'pending' | 'success' | 'info' | 'error' | 'neutral' | 'verified';
 
 export interface BadgeProps {
   /** Status this pill represents. Defaults to `info`. */
@@ -21,7 +25,6 @@ export interface BadgeProps {
 
 /**
  * Status pill mapping each variant to a semantic color pair from the theme.
- * Uses DM Mono so statuses read as data, matching the design language.
  */
 export function Badge({ variant = 'info', label, style }: BadgeProps) {
   return (
@@ -38,26 +41,29 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     borderRadius: Radius.full,
     paddingVertical: Spacing.xs + 1,
-    paddingHorizontal: Spacing.md - 1,
+    paddingHorizontal: Spacing.md - 2,
   },
   label: {
-    fontFamily: FontFamily.dmMono.regular,
-    fontSize: 11,
-    letterSpacing: 0.2,
+    fontFamily: FontFamily.inter.semibold,
+    fontSize: 12,
     ...Platform.select({ android: { includeFontPadding: false }, default: {} }),
   },
 });
 
 const containerStyles = StyleSheet.create({
-  pending: { backgroundColor: Colors.tangerineTint },
-  success: { backgroundColor: Colors.sageTint },
-  info: { backgroundColor: Colors.skyTint },
-  error: { backgroundColor: Colors.brickTint },
+  pending: { backgroundColor: Colors.accentSoft },
+  success: { backgroundColor: Colors.successSoft },
+  info: { backgroundColor: Colors.primarySoft },
+  error: { backgroundColor: Colors.errorSoft },
+  neutral: { backgroundColor: Colors.neutralSoft },
+  verified: { backgroundColor: Colors.accent },
 });
 
 const labelStyles = StyleSheet.create({
-  pending: { color: Colors.ember },
-  success: { color: Colors.sage },
-  info: { color: Colors.sky },
-  error: { color: Colors.brick },
+  pending: { color: Colors.accentText },
+  success: { color: Colors.success },
+  info: { color: Colors.primaryDark },
+  error: { color: Colors.errorText },
+  neutral: { color: Colors.text },
+  verified: { color: Colors.text },
 });

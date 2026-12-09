@@ -12,20 +12,21 @@ function ArtisanCardComponent({ artisan, onPress }: ArtisanCardProps) {
   return (
     <Pressable onPress={handlePress}>
       <Card style={styles.card}>
-        <View style={styles.header}>
-          <Text variant="bodyMedium">{TRADE_TYPE_LABELS[artisan.tradeType]}</Text>
+        <Text variant="bodyMedium">{TRADE_TYPE_LABELS[artisan.tradeType]}</Text>
+        <View style={styles.badges}>
+          {artisan.isVerified ? <Badge label="✓ Verified Ustaad" variant="verified" /> : null}
           <Badge
             label={artisan.isAvailable ? 'Available' : 'Fully booked'}
-            variant={artisan.isAvailable ? 'success' : 'pending'}
+            variant={artisan.isAvailable ? 'success' : 'neutral'}
           />
         </View>
         {artisan.experienceYears != null ? (
-          <Text variant="caption" color={Colors.inkSoft}>
+          <Text variant="caption" color={Colors.textMuted}>
             {artisan.experienceYears} year{artisan.experienceYears === 1 ? '' : 's'} of experience
           </Text>
         ) : null}
         {artisan.bio ? (
-          <Text variant="body" color={Colors.inkSoft} numberOfLines={2}>
+          <Text variant="body" color={Colors.textMuted} numberOfLines={2}>
             {artisan.bio}
           </Text>
         ) : null}
@@ -40,10 +41,9 @@ const styles = StyleSheet.create({
   card: {
     gap: Spacing.xs,
   },
-  header: {
+  badges: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: Spacing.sm,
+    flexWrap: 'wrap',
+    gap: Spacing.xs + 2,
   },
 });

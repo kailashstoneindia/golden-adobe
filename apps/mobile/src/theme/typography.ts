@@ -42,6 +42,7 @@ export type TypographyVariant =
   | 'bodyMedium'
   | 'caption'
   | 'label'
+  | 'link'
   | 'numeric'
   | 'numericSm';
 
@@ -66,7 +67,7 @@ export const Typography: Record<TypographyVariant, TextStyle> = {
     fontSize: 30,
     lineHeight: 36,
     letterSpacing: -0.3,
-    color: Colors.ink,
+    color: Colors.text,
     ...noFontPadding,
   },
   h1: {
@@ -74,21 +75,21 @@ export const Typography: Record<TypographyVariant, TextStyle> = {
     fontSize: 26,
     lineHeight: 32,
     letterSpacing: -0.2,
-    color: Colors.ink,
+    color: Colors.text,
     ...noFontPadding,
   },
   h2: {
     fontFamily: FontFamily.poppins.semibold,
     fontSize: 22,
     lineHeight: 28,
-    color: Colors.ink,
+    color: Colors.text,
     ...noFontPadding,
   },
   h3: {
     fontFamily: FontFamily.poppins.semibold,
     fontSize: 17,
     lineHeight: 22,
-    color: Colors.ink,
+    color: Colors.text,
     ...noFontPadding,
   },
 
@@ -97,46 +98,56 @@ export const Typography: Record<TypographyVariant, TextStyle> = {
     fontFamily: FontFamily.inter.regular,
     fontSize: 15,
     lineHeight: 22,
-    color: Colors.ink,
+    color: Colors.text,
     ...noFontPadding,
   },
   bodyMedium: {
     fontFamily: FontFamily.inter.medium,
     fontSize: 15,
     lineHeight: 22,
-    color: Colors.ink,
+    color: Colors.text,
     ...noFontPadding,
   },
   caption: {
     fontFamily: FontFamily.inter.medium,
     fontSize: 12.5,
     lineHeight: 18,
-    color: Colors.inkSoft,
+    color: Colors.textMuted,
     ...noFontPadding,
   },
   label: {
     fontFamily: FontFamily.inter.semibold,
     fontSize: 11,
     lineHeight: 14,
-    letterSpacing: 1.4,
+    letterSpacing: 0.8,
     textTransform: 'uppercase',
-    color: Colors.tangerine,
+    // Terracotta is reserved for actions; links pass it explicitly.
+    color: Colors.textMuted,
     ...noFontPadding,
   },
 
-  // DM Mono — numeric / data
+  // Text links: an action, so terracotta (brand rule), normal case.
+  link: {
+    fontFamily: FontFamily.inter.semibold,
+    fontSize: 14,
+    lineHeight: 20,
+    color: Colors.primary,
+    ...noFontPadding,
+  },
+
+  // Prices and counts: Poppins for the big figure, Inter for inline amounts.
   numeric: {
-    fontFamily: FontFamily.dmMono.medium,
-    fontSize: 19,
-    lineHeight: 24,
-    color: Colors.ink,
+    fontFamily: FontFamily.poppins.semibold,
+    fontSize: 20,
+    lineHeight: 26,
+    color: Colors.text,
     ...noFontPadding,
   },
   numericSm: {
-    fontFamily: FontFamily.dmMono.regular,
-    fontSize: 14,
-    lineHeight: 18,
-    color: Colors.ink,
+    fontFamily: FontFamily.inter.semibold,
+    fontSize: 15,
+    lineHeight: 20,
+    color: Colors.text,
     ...noFontPadding,
   },
 };

@@ -90,7 +90,7 @@ export default function CartTabScreen() {
   if (cartQuery.isLoading) {
     return (
       <DemoScreen title="Your cart">
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading cart…
         </Text>
       </DemoScreen>

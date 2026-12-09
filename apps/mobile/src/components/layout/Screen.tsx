@@ -18,7 +18,7 @@ interface ScreenProps {
  */
 export function Screen({
   children,
-  backgroundColor = Colors.cream,
+  backgroundColor = Colors.canvas,
   edges = ['top', 'bottom'],
   statusBarStyle = 'dark-content',
   statusBarBackgroundColor = backgroundColor,

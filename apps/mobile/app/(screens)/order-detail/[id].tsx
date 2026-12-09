@@ -101,7 +101,7 @@ function CustomerOrderDetail({ orderId }: CustomerOrderDetailProps) {
   if (orderQuery.isLoading) {
     return (
       <DemoScreen onRefresh={refresh} title="Order details" showBack>
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading order…
         </Text>
       </DemoScreen>
@@ -119,11 +119,11 @@ function CustomerOrderDetail({ orderId }: CustomerOrderDetailProps) {
   return (
     <DemoScreen onRefresh={refresh} title="Order details" showBack>
       <Text variant="bodyMedium">{ORDER_STATUS_LABELS[order.status]}</Text>
-      <Text variant="caption" color={Colors.inkSoft}>
+      <Text variant="caption" color={Colors.textMuted}>
         Total {formatInr(order.grandTotal)}
       </Text>
       {order.deliveryAddress ? (
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           {order.deliveryAddress.label}: {order.deliveryAddress.addressLine1},{' '}
           {order.deliveryAddress.city} {order.deliveryAddress.pincode}
         </Text>
@@ -136,7 +136,7 @@ function CustomerOrderDetail({ orderId }: CustomerOrderDetailProps) {
         <Button title="Cancel order" variant="secondary" onPress={handleCancel} />
       ) : null}
       {order.status === ORDER_STATUSES.CONFIRMED ? (
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           Need to change this order? Contact support — confirmed orders cannot be cancelled here.
         </Text>
       ) : null}
@@ -154,7 +154,7 @@ function ArtisanOrderDetail({ orderId }: ArtisanOrderDetailProps) {
   if (orderQuery.isLoading) {
     return (
       <DemoScreen onRefresh={refresh} title="Order details" showBack>
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading order…
         </Text>
       </DemoScreen>
@@ -177,11 +177,11 @@ function ArtisanOrderDetail({ orderId }: ArtisanOrderDetailProps) {
       showBack
     >
       <Text variant="bodyMedium">{ORDER_STATUS_LABELS[order.status]}</Text>
-      <Text variant="caption" color={Colors.inkSoft}>
+      <Text variant="caption" color={Colors.textMuted}>
         Total {formatInr(order.grandTotal)}
       </Text>
       {order.deliveryAddress ? (
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           Deliver to {order.deliveryAddress.addressLine1}
           {order.deliveryAddress.addressLine2
             ? `, ${order.deliveryAddress.addressLine2}`
@@ -219,7 +219,7 @@ function VendorOrderDetail({ groupId }: VendorOrderDetailProps) {
   if (groupQuery.isLoading) {
     return (
       <DemoScreen onRefresh={refresh} title="Order details" showBack>
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading order…
         </Text>
       </DemoScreen>
