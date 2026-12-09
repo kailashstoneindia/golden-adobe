@@ -76,7 +76,7 @@ export default function YouTabScreen() {
           onPress={() => (profileRoute ? router.push(profileRoute) : undefined)}
         >
           <View style={styles.avatar}>
-            <Text variant="h2" color={Colors.ember}>
+            <Text variant="h2" color={Colors.primaryDark}>
               {initials ?? '?'}
             </Text>
           </View>
@@ -114,7 +114,7 @@ export default function YouTabScreen() {
 const styles = StyleSheet.create({
   scroll: {
     flex: 1,
-    backgroundColor: Colors.cream,
+    backgroundColor: Colors.canvas,
   },
   content: {
     paddingHorizontal: Spacing.lg + 2,
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: Radius.full,
-    backgroundColor: Colors.tangerineTint,
+    backgroundColor: Colors.primarySoft,
     alignItems: 'center',
     justifyContent: 'center',
   },

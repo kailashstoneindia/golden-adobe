@@ -41,7 +41,7 @@ function CustomerOrdersList() {
         title="Orders"
         subtitle="Track active deliveries and review past orders"
       >
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading orders…
         </Text>
       </DemoScreen>
@@ -96,7 +96,7 @@ function VendorOrdersList() {
         title="Orders"
         subtitle="Incoming requests from customers on your shop"
       >
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading orders…
         </Text>
       </DemoScreen>
@@ -148,7 +148,7 @@ function ArtisanJobsList() {
   if (jobsQuery.isLoading) {
     return (
       <DemoScreen onRefresh={refresh} title="Jobs" subtitle={subtitle}>
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading jobs…
         </Text>
       </DemoScreen>

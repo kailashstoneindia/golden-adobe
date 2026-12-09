@@ -13,7 +13,7 @@ export function EmptyStateCard({ title, message }: EmptyStateCardProps) {
             {title}
           </Text>
         ) : null}
-        <Text variant="body" color={Colors.inkSoft} style={styles.message}>
+        <Text variant="body" color={Colors.textMuted} style={styles.message}>
           {message}
         </Text>
       </View>

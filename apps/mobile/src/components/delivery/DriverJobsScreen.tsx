@@ -35,7 +35,7 @@ export function DriverJobsScreen() {
       </View>
 
       {jobsQuery.isLoading ? (
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading deliveries…
         </Text>
       ) : jobsQuery.isError ? (

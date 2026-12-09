@@ -15,7 +15,7 @@ export default function HireRequestsScreen() {
   if (requestsQuery.isLoading) {
     return (
       <DemoScreen onRefresh={refresh} title="Hired Ustaads" subtitle={SUBTITLE} showBack>
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading hire requests…
         </Text>
       </DemoScreen>

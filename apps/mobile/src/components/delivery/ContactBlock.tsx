@@ -19,11 +19,11 @@ function ContactBlockComponent({ title, name, address, phone, lat, lng }: Contac
   const hasCoordinates = lat !== null && lng !== null;
   return (
     <Card style={styles.card}>
-      <Text variant="label" color={Colors.inkSoft}>
+      <Text variant="label" color={Colors.textMuted}>
         {title}
       </Text>
       <Text variant="bodyMedium">{name}</Text>
-      <Text variant="body" color={Colors.inkSoft}>
+      <Text variant="body" color={Colors.textMuted}>
         {address}
       </Text>
       <View style={styles.actions}>

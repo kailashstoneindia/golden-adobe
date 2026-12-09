@@ -80,7 +80,7 @@ export default function ProductDetailScreen() {
       <Screen>
         <View style={styles.empty}>
           <Text variant="h3">Product unavailable</Text>
-          <Text variant="body" color={Colors.inkSoft} style={styles.emptyCopy}>
+          <Text variant="body" color={Colors.textMuted} style={styles.emptyCopy}>
             Open a product from search results to review local price and specs.
           </Text>
           <Button title="Back to search" variant="secondary" onPress={() => router.back()} />
@@ -94,12 +94,12 @@ export default function ProductDetailScreen() {
       <View style={styles.root}>
         <View style={styles.topBar}>
           <Pressable onPress={() => router.back()} hitSlop={8}>
-            <Text variant="bodyMedium" color={Colors.sky}>
+            <Text variant="bodyMedium" color={Colors.primary}>
               ‹ Back
             </Text>
           </Pressable>
           <Pressable onPress={() => navigateToLocationGate()} style={styles.locationChip}>
-            <Text variant="caption" color={Colors.navy}>
+            <Text variant="caption" color={Colors.text}>
               {hasSearchLocation ? locationLabel : 'Set area'}
             </Text>
           </Pressable>
@@ -118,17 +118,17 @@ export default function ProductDetailScreen() {
           />
 
           <Text variant="h2">{selectedProduct.name}</Text>
-          <Text variant="caption" color={Colors.inkSoft}>
+          <Text variant="caption" color={Colors.textMuted}>
             {selectedProduct.brand ?? 'Unbranded'} ·{' '}
             {formatCategoryPath(selectedProduct.categoryPath)}
           </Text>
 
           <Card>
             <Text variant="numeric">{formatInr(selectedProduct.price)}</Text>
-            <Text variant="caption" color={Colors.inkSoft} style={styles.priceMeta}>
+            <Text variant="caption" color={Colors.textMuted} style={styles.priceMeta}>
               Best local price · {formatVendorCount(selectedProduct.vendorCount)}
             </Text>
-            <Text variant="caption" color={Colors.inkSoft} style={styles.priceMeta}>
+            <Text variant="caption" color={Colors.textMuted} style={styles.priceMeta}>
               Listed in your city
               {selectedProduct.inStock ? '' : ' · stock accuracy coming soon'}
             </Text>
@@ -148,7 +148,7 @@ export default function ProductDetailScreen() {
               <Text variant="bodyMedium">Specifications</Text>
               {attributeRows.map((row) => (
                 <View key={row.key} style={styles.specRow}>
-                  <Text variant="caption" color={Colors.inkSoft} style={styles.specLabel}>
+                  <Text variant="caption" color={Colors.textMuted} style={styles.specLabel}>
                     {row.label}
                   </Text>
                   <Text variant="caption" style={styles.specValue}>
@@ -160,7 +160,7 @@ export default function ProductDetailScreen() {
           ) : (
             <Card>
               <Text variant="bodyMedium">Specifications</Text>
-              <Text variant="caption" color={Colors.inkSoft} style={styles.priceMeta}>
+              <Text variant="caption" color={Colors.textMuted} style={styles.priceMeta}>
                 No extra attributes on this product yet.
               </Text>
             </Card>
@@ -270,7 +270,7 @@ function resolveAddToCartTitle(
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: Colors.cream,
+    backgroundColor: Colors.canvas,
   },
   topBar: {
     flexDirection: 'row',
@@ -281,7 +281,7 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.xs,
   },
   locationChip: {
-    backgroundColor: Colors.skyTint,
+    backgroundColor: Colors.primarySoft,
     borderRadius: 999,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.xs,
@@ -307,7 +307,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: Spacing.md,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.line,
+    borderBottomColor: Colors.border,
     paddingBottom: Spacing.sm,
   },
   specLabel: {
@@ -322,7 +322,7 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.md,
     backgroundColor: Colors.white,
     borderTopWidth: 1,
-    borderTopColor: Colors.line,
+    borderTopColor: Colors.border,
     gap: Spacing.sm,
   },
   empty: {

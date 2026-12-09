@@ -89,7 +89,7 @@ export default function ShopTabScreen() {
   if (profileQuery.isLoading) {
     return (
       <DemoScreen onRefresh={refresh} title="Shop profile">
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading shop profile…
         </Text>
       </DemoScreen>
@@ -115,18 +115,18 @@ export default function ShopTabScreen() {
     <DemoScreen
       onRefresh={refresh}
       title="Shop profile"
-      subtitle="How customers see your business on Kailash Stones"
+      subtitle="How customers see your business on Nirmaan Center"
     >
       <Text variant="h3">{profile.shopName}</Text>
-      <Text variant="caption" color={Colors.inkSoft}>
+      <Text variant="caption" color={Colors.textMuted}>
         {profile.address}
       </Text>
       {isCityMissing ? (
-        <Text variant="caption" color={Colors.brick} style={styles.warning}>
+        <Text variant="caption" color={Colors.errorText} style={styles.warning}>
           City not resolved — listings hidden from customer search until an admin sets your city.
         </Text>
       ) : (
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           City: {profile.city?.name ?? 'Resolved'}
         </Text>
       )}
@@ -137,7 +137,7 @@ export default function ShopTabScreen() {
         onChangeText={setMinOrderValue}
         keyboardType="numeric"
       />
-      <Text variant="caption" color={Colors.inkSoft}>
+      <Text variant="caption" color={Colors.textMuted}>
         Loading / unloading team for tiles and stone?
       </Text>
       <View style={styles.choiceRow}>
@@ -177,13 +177,13 @@ const styles = StyleSheet.create({
   },
   choice: {
     borderWidth: 1,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     borderRadius: 999,
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.sm,
   },
   choiceSelected: {
-    backgroundColor: Colors.skyTint,
-    borderColor: Colors.navy,
+    backgroundColor: Colors.primarySoft,
+    borderColor: Colors.text,
   },
 });

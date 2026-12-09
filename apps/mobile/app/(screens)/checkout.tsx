@@ -79,9 +79,9 @@ export default function CheckoutScreen() {
     return (
       <DemoScreen title="Checkout">
         <View style={styles.processing}>
-          <ActivityIndicator color={Colors.navy} />
+          <ActivityIndicator color={Colors.text} />
           <Text variant="bodyMedium">Completing your order…</Text>
-          <Text variant="caption" color={Colors.inkSoft}>
+          <Text variant="caption" color={Colors.textMuted}>
             Keep the app open while we confirm your payment.
           </Text>
         </View>
@@ -92,7 +92,7 @@ export default function CheckoutScreen() {
   if (cartQuery.isLoading || addressesQuery.isLoading) {
     return (
       <DemoScreen title="Checkout" showBack>
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading checkout…
         </Text>
       </DemoScreen>
@@ -155,7 +155,7 @@ export default function CheckoutScreen() {
       {attributableHireRequests.length > 0 ? (
         <>
           <Text variant="h3">Link to an Ustaad job</Text>
-          <Text variant="caption" color={Colors.inkSoft}>
+          <Text variant="caption" color={Colors.textMuted}>
             Optional. Link this order if your Ustaad recommended these materials.
           </Text>
           <View style={styles.chips}>

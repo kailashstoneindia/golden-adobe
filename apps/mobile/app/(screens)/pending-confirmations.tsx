@@ -66,17 +66,17 @@ export default function PendingConfirmationsScreen() {
     <Screen edges={['top']}>
       <View style={styles.root}>
         <Pressable onPress={() => router.back()} hitSlop={8}>
-          <Text variant="bodyMedium" color={Colors.sky}>
+          <Text variant="bodyMedium" color={Colors.primary}>
             ‹ Back
           </Text>
         </Pressable>
         <Text variant="h1">Confirm matches</Text>
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           Uncertain matches stay paused until you confirm, choose another product, or reject.
         </Text>
 
         {actionError ? (
-          <Text variant="caption" color={Colors.brick}>
+          <Text variant="caption" color={Colors.errorText}>
             {actionError}
           </Text>
         ) : null}
@@ -117,14 +117,14 @@ function PendingListBody({
   if (isLoading) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator color={Colors.tangerine} />
+        <ActivityIndicator color={Colors.primary} />
       </View>
     );
   }
   if (isError) {
     return (
       <View style={styles.centered}>
-        <Text variant="body" color={Colors.brick}>
+        <Text variant="body" color={Colors.errorText}>
           {ERROR_MESSAGES.vendorPendingConfirmationsFailed}
         </Text>
       </View>
@@ -133,7 +133,7 @@ function PendingListBody({
   if (items.length === 0) {
     return (
       <View style={styles.centered}>
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           No pending matches.
         </Text>
       </View>
@@ -178,18 +178,18 @@ function PendingConfirmationCard({
   return (
     <Card>
       <Text variant="bodyMedium">{item.matchedProductName}</Text>
-      <Text variant="caption" color={Colors.inkSoft}>
+      <Text variant="caption" color={Colors.textMuted}>
         {item.matchedProductCode}
         {item.vendorSku ? ` · Your SKU ${item.vendorSku}` : ''}
       </Text>
-      <Text variant="caption" color={Colors.inkSoft} style={styles.matchMeta}>
+      <Text variant="caption" color={Colors.textMuted} style={styles.matchMeta}>
         Matched by {item.matchMethod}
         {item.matchConfidence !== null ? ` · score ${item.matchConfidence}` : ''}
       </Text>
 
       {item.alternatives.length > 0 ? (
         <View style={styles.alternatives}>
-          <Text variant="caption" color={Colors.inkSoft}>
+          <Text variant="caption" color={Colors.textMuted}>
             Alternatives
           </Text>
           {item.alternatives.map((candidate) => (
@@ -205,7 +205,7 @@ function PendingConfirmationCard({
               }}
             >
               <Text variant="caption">{candidate.productName}</Text>
-              <Text variant="caption" color={Colors.tangerine}>
+              <Text variant="caption" color={Colors.primary}>
                 Choose
               </Text>
             </Pressable>

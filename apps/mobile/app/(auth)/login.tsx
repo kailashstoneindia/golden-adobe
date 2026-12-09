@@ -58,12 +58,12 @@ export default function LoginScreen() {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.header}>
-            <BrandLogo size={88} style={styles.logo} />
+            <BrandLogo size={148} style={styles.logo} />
             <Text variant="label">Welcome</Text>
             <Text variant="h1" style={styles.title}>
               Let&apos;s verify it&apos;s you
             </Text>
-            <Text variant="body" color={Colors.inkSoft} style={styles.subtitle}>
+            <Text variant="body" color={Colors.textMuted} style={styles.subtitle}>
               We&apos;ll text a 6-digit code to confirm your number.
             </Text>
           </View>
@@ -85,7 +85,7 @@ export default function LoginScreen() {
             style={styles.button}
           />
 
-          <Text variant="caption" color={Colors.subtle} style={styles.terms}>
+          <Text variant="caption" color={Colors.textSubtle} style={styles.terms}>
             By continuing you agree to our Terms & Privacy Policy
           </Text>
         </ScrollView>

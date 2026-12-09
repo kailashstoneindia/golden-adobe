@@ -84,7 +84,7 @@ export function UsersPage() {
   return (
     <section>
       <h2 className={styles.pageTitle}>All users</h2>
-      <p className={styles.pageSubtitle}>Browse every account registered on Kailash Stones</p>
+      <p className={styles.pageSubtitle}>Browse every account registered on Nirmaan Center</p>
 
       {isEmpty(users) ? (
         <div className={styles.empty}>No users found.</div>

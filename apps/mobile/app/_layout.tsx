@@ -5,7 +5,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useAuthHydration } from '../src/hooks/auth';
 import { useLocationPreferenceHydration } from '../src/hooks/location';
-import { RidgeSplash } from '../src/components/auth/RidgeSplash';
+import { BrandSplash } from '../src/components/auth/BrandSplash';
 import { ToastHost } from '../src/components/feedback';
 import { useFonts } from '../src/hooks/useFonts';
 import { QueryProvider } from '../src/providers/QueryProvider';
@@ -28,7 +28,7 @@ function RootNavigator() {
   }, [isAppReady]);
 
   if (!isAppReady) {
-    return <RidgeSplash />;
+    return <BrandSplash />;
   }
 
   return (
@@ -36,7 +36,7 @@ function RootNavigator() {
       <Stack
         screenOptions={{
           headerShown: false,
-          contentStyle: { backgroundColor: Colors.background },
+          contentStyle: { backgroundColor: Colors.canvas },
         }}
       />
       <ToastHost />

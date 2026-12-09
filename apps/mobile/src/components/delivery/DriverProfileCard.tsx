@@ -19,7 +19,7 @@ export function DriverProfileCard() {
   if (!profile) {
     return (
       <Card>
-        <Text variant="caption" color={Colors.brick}>
+        <Text variant="caption" color={Colors.errorText}>
           {ERROR_MESSAGES.driverProfileFailed}
         </Text>
       </Card>
@@ -28,7 +28,7 @@ export function DriverProfileCard() {
 
   return (
     <Card>
-      <Text variant="label" color={Colors.inkSoft}>
+      <Text variant="label" color={Colors.textMuted}>
         Vehicle
       </Text>
       <Text variant="body">
@@ -36,7 +36,7 @@ export function DriverProfileCard() {
           ? `${profile.vehicle.registrationNumber} · ${profile.vehicle.type}`
           : 'No vehicle assigned'}
       </Text>
-      <Text variant="label" color={Colors.inkSoft} style={styles.sectionGap}>
+      <Text variant="label" color={Colors.textMuted} style={styles.sectionGap}>
         Helper
       </Text>
       <Text variant="body">

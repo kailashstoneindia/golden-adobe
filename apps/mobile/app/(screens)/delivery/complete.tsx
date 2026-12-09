@@ -53,7 +53,7 @@ export default function DeliveryCompleteScreen() {
       <DemoScreen title="Delivery locked" showBack>
         <Card style={styles.card}>
           <Text variant="bodyMedium">Locked, contact ops</Text>
-          <Text variant="body" color={Colors.inkSoft}>
+          <Text variant="body" color={Colors.textMuted}>
             {ERROR_MESSAGES.deliveryLocked} Once ops unlock it, the customer gets a new code. Then
             tap refresh and ask them for it.
           </Text>
@@ -115,7 +115,7 @@ export default function DeliveryCompleteScreen() {
         editable={canDeliver && !complete.isPending}
       />
       {wrongTries > 0 ? (
-        <Text variant="caption" color={Colors.brick}>
+        <Text variant="caption" color={Colors.errorText}>
           {triesLeft} {triesLeft === 1 ? 'try' : 'tries'} left before the delivery locks.
         </Text>
       ) : null}
@@ -126,7 +126,7 @@ export default function DeliveryCompleteScreen() {
         disabled={!canDeliver || complete.isPending}
       />
       {fieldError ? (
-        <Text variant="caption" color={Colors.brick}>
+        <Text variant="caption" color={Colors.errorText}>
           {fieldError}
         </Text>
       ) : null}

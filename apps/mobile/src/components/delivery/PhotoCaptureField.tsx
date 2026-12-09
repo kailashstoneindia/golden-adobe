@@ -35,7 +35,7 @@ export function PhotoCaptureField({ label, photo, onChange, disabled }: PhotoCap
 
   return (
     <View style={styles.wrap}>
-      <Text variant="caption" color={Colors.inkSoft}>
+      <Text variant="caption" color={Colors.textMuted}>
         {label}
       </Text>
       {photo ? (
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
     width: '100%',
     height: 180,
     borderRadius: Radius.md,
-    backgroundColor: Colors.background,
+    backgroundColor: Colors.placeholder,
   },
   actions: {
     flexDirection: 'row',

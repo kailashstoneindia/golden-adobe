@@ -117,7 +117,7 @@ export function RegisterPage() {
                   setEmail(event.target.value);
                   setErrorMessage(null);
                 }}
-                placeholder="admin@kailashstones.com"
+                placeholder="admin@nirmaancenter.com"
                 autoComplete="email"
               />
             </div>

@@ -68,7 +68,7 @@ export default function ArtisanBankScreen() {
     >
       <ArtisanBankFields values={values} onChange={updateField} />
       {formError ? (
-        <Text variant="caption" color={Colors.brick} style={styles.formError}>
+        <Text variant="caption" color={Colors.errorText} style={styles.formError}>
           {formError}
         </Text>
       ) : null}

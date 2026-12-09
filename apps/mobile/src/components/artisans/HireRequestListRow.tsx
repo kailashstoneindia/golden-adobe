@@ -20,10 +20,10 @@ function HireRequestListRowComponent({ request, onPress }: HireRequestListRowPro
             variant={toHireRequestBadgeVariant(request.status)}
           />
         </View>
-        <Text variant="caption" color={Colors.inkSoft} numberOfLines={1} style={styles.meta}>
+        <Text variant="caption" color={Colors.textMuted} numberOfLines={1} style={styles.meta}>
           {request.addressText}
         </Text>
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           Requested {formatShortDate(request.createdAt)}
           {request.latestEstimate
             ? ` · Est. ${request.latestEstimate.estimatedDays} day${request.latestEstimate.estimatedDays === 1 ? '' : 's'}`

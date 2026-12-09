@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ArtisanCard } from '../../src/components/artisans';
 import { DriverJobsScreen } from '../../src/components/delivery';
+import { BrandMark } from '../../src/components/brand/BrandMark';
 import { CategoryGrid } from '../../src/components/customer/CategoryGrid';
 import { ProjectPill } from '../../src/components/customer/ProjectPill';
 import { SearchBar } from '../../src/components/customer/SearchBar';
@@ -35,7 +36,7 @@ import {
   selectHasSearchLocation,
   useLocationPreferenceStore,
 } from '../../src/stores/location-preference.store';
-import { Colors, Radius, Spacing } from '../../src/theme';
+import { Colors, Spacing } from '../../src/theme';
 import type { PendingOrdersPreviewProps } from '../../src/types';
 import {
   getApiErrorMessage,
@@ -85,10 +86,18 @@ function CustomerHome({ firstName }: { firstName: string }) {
     <View style={styles.root}>
       <View style={styles.header}>
         <SafeAreaView edges={['top']}>
-          <Text variant="caption" color="rgba(255,255,255,0.65)" style={styles.greeting}>
-            {getGreeting()}, {firstName}
-          </Text>
-          <ProjectPill label={locationLabel} onPress={handleLocationPress} />
+          <View style={styles.brandRow}>
+            <View style={styles.brandName}>
+              <BrandMark size={36} />
+              <View>
+                <Text variant="caption" color={Colors.textMuted}>
+                  {getGreeting()}, {firstName}
+                </Text>
+                <Text variant="h3">Nirmaan Center</Text>
+              </View>
+            </View>
+            <ProjectPill label={locationLabel} onPress={handleLocationPress} />
+          </View>
           <View style={styles.searchWrap}>
             <SearchBar onPress={handleSearchPress} />
           </View>
@@ -167,13 +176,11 @@ function VendorHome() {
     <View style={styles.root}>
       <View style={styles.header}>
         <SafeAreaView edges={['top']}>
-          <Text variant="caption" color="rgba(255,255,255,0.65)" style={styles.greeting}>
+          <Text variant="caption" color={Colors.textMuted} style={styles.greeting}>
             Vendor shop
           </Text>
-          <Text variant="h2" color={Colors.white}>
-            Shop dashboard
-          </Text>
-          <Text variant="caption" color="rgba(255,255,255,0.65)" style={styles.vendorMeta}>
+          <Text variant="h2">Shop dashboard</Text>
+          <Text variant="caption" color={Colors.textMuted} style={styles.vendorMeta}>
             Manage listings, stock, and catalog sync
           </Text>
         </SafeAreaView>
@@ -187,13 +194,13 @@ function VendorHome() {
         <View style={styles.statsRow}>
           <Pressable style={styles.statPressable} onPress={handleProductsPress}>
             <Card style={styles.statCard}>
-              <Text variant="numericSm">{activeCount}</Text>
+              <Text variant="numeric">{activeCount}</Text>
               <Text variant="caption">Active listings</Text>
             </Card>
           </Pressable>
           <Pressable style={styles.statPressable} onPress={handlePendingPress}>
             <Card style={styles.statCard}>
-              <Text variant="numericSm">{pendingCount}</Text>
+              <Text variant="numeric">{pendingCount}</Text>
               <Text variant="caption">Pending matches</Text>
             </Card>
           </Pressable>
@@ -202,7 +209,7 @@ function VendorHome() {
         <Pressable onPress={handleSyncPress}>
           <Card>
             <Text variant="bodyMedium">Sync catalog</Text>
-            <Text variant="caption" color={Colors.inkSoft}>
+            <Text variant="caption" color={Colors.textMuted}>
               Download the master sheet, fill prices, and upload matches
             </Text>
           </Card>
@@ -256,13 +263,11 @@ function ArtisanHome() {
     <View style={styles.root}>
       <View style={styles.header}>
         <SafeAreaView edges={['top']}>
-          <Text variant="caption" color="rgba(255,255,255,0.65)" style={styles.greeting}>
+          <Text variant="caption" color={Colors.textMuted} style={styles.greeting}>
             Ustaad
           </Text>
-          <Text variant="h2" color={Colors.white}>
-            {profile ? TRADE_TYPE_LABELS[profile.tradeType] : 'Your work'}
-          </Text>
-          <Text variant="caption" color="rgba(255,255,255,0.65)" style={styles.vendorMeta}>
+          <Text variant="h2">{profile ? TRADE_TYPE_LABELS[profile.tradeType] : 'Your work'}</Text>
+          <Text variant="caption" color={Colors.textMuted} style={styles.vendorMeta}>
             {profile?.servicePincode
               ? `Serving ${profile.servicePincode}`
               : 'Manage your jobs and availability'}
@@ -283,7 +288,7 @@ function ArtisanHome() {
                   ? '1 new job needs your answer'
                   : `${awaitingAnswerCount} new jobs need your answer`}
               </Text>
-              <Text variant="caption" color={Colors.inkSoft}>
+              <Text variant="caption" color={Colors.textMuted}>
                 Accept or decline within 48 hours, or the request expires.
               </Text>
             </Card>
@@ -294,7 +299,7 @@ function ArtisanHome() {
           <Pressable onPress={handleProfilePress}>
             <Card style={styles.statCard}>
               <Text variant="bodyMedium">Verification pending</Text>
-              <Text variant="caption" color={Colors.inkSoft}>
+              <Text variant="caption" color={Colors.textMuted}>
                 {profile.documentUrl
                   ? 'Your document is with the admin team. Customers can find you once you are verified.'
                   : 'Upload a verification document so the admin team can verify you.'}
@@ -307,7 +312,7 @@ function ArtisanHome() {
           <Card style={styles.availabilityCard}>
             <View style={styles.availabilityText}>
               <Text variant="bodyMedium">Available for new jobs</Text>
-              <Text variant="caption" color={Colors.inkSoft}>
+              <Text variant="caption" color={Colors.textMuted}>
                 Turn off when you are fully booked
               </Text>
             </View>
@@ -315,7 +320,7 @@ function ArtisanHome() {
               value={profile.isAvailable}
               disabled={updateProfile.isPending}
               onValueChange={handleAvailabilityChange}
-              trackColor={{ true: Colors.sage, false: Colors.line }}
+              trackColor={{ true: Colors.primary, false: Colors.border }}
             />
           </Card>
         ) : null}
@@ -323,13 +328,13 @@ function ArtisanHome() {
         <View style={styles.statsRow}>
           <Pressable style={styles.statPressable} onPress={handleJobsPress}>
             <Card style={styles.statCard}>
-              <Text variant="numericSm">{activeCount}</Text>
+              <Text variant="numeric">{activeCount}</Text>
               <Text variant="caption">Active jobs</Text>
             </Card>
           </Pressable>
           <Pressable style={styles.statPressable} onPress={handleJobsPress}>
             <Card style={styles.statCard}>
-              <Text variant="numericSm">{completedCount}</Text>
+              <Text variant="numeric">{completedCount}</Text>
               <Text variant="caption">Completed</Text>
             </Card>
           </Pressable>
@@ -338,7 +343,7 @@ function ArtisanHome() {
         <Pressable onPress={handleProfilePress}>
           <Card>
             <Text variant="bodyMedium">Manage profile</Text>
-            <Text variant="caption" color={Colors.inkSoft}>
+            <Text variant="caption" color={Colors.textMuted}>
               Trade, service area, document, team and bank details
             </Text>
           </Card>
@@ -387,10 +392,8 @@ function SectionHeader({
     <View style={styles.sectionHeader}>
       <Text variant="h3">{title}</Text>
       {actionLabel ? (
-        <Pressable onPress={onActionPress}>
-          <Text variant="label" color={Colors.tangerine} style={styles.seeAll}>
-            {actionLabel}
-          </Text>
+        <Pressable onPress={onActionPress} hitSlop={12}>
+          <Text variant="link">{actionLabel}</Text>
         </Pressable>
       ) : null}
     </View>
@@ -400,22 +403,31 @@ function SectionHeader({
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: Colors.cream,
+    backgroundColor: Colors.canvas,
   },
   header: {
-    backgroundColor: Colors.navy,
+    backgroundColor: Colors.canvas,
     paddingHorizontal: Spacing.lg + 2,
-    paddingBottom: Spacing.lg + 2,
-    borderBottomLeftRadius: Radius.lg + 2,
-    borderBottomRightRadius: Radius.lg + 2,
+    paddingTop: Spacing.sm,
+    paddingBottom: Spacing.sm,
+  },
+  brandRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: Spacing.sm,
+  },
+  brandName: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm + 2,
+    flexShrink: 1,
   },
   greeting: {
-    marginBottom: Spacing.xs + 2,
-    fontSize: 11.5,
+    marginBottom: Spacing.xs,
   },
   vendorMeta: {
     marginTop: Spacing.xs,
-    fontSize: 11.5,
   },
   searchWrap: {
     marginTop: Spacing.lg,
@@ -440,9 +452,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'baseline',
     marginTop: Spacing.xl + 2,
-  },
-  seeAll: {
-    fontSize: 11,
   },
   statsRow: {
     flexDirection: 'row',

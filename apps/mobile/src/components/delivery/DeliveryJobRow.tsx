@@ -25,11 +25,11 @@ function DeliveryJobRowComponent({ job, onPress }: DeliveryJobRowProps) {
             variant={job.blocked ? 'error' : toDeliveryJobBadgeVariant(job.status)}
           />
         </View>
-        <Text variant="caption" color={Colors.inkSoft}>
+        <Text variant="caption" color={Colors.textMuted}>
           From {job.pickup.vendorName} · To {job.drop.city} {job.drop.pincode}
         </Text>
         <View style={styles.meta}>
-          <Text variant="caption" color={Colors.inkSoft}>
+          <Text variant="caption" color={Colors.textMuted}>
             {job.items.length} item{job.items.length === 1 ? '' : 's'}
           </Text>
           {job.attemptNo > 1 ? (

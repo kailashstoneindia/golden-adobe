@@ -19,7 +19,7 @@ function FulfilmentStepperComponent({ status, audience = 'other' }: FulfilmentSt
     status === ORDER_VENDOR_GROUP_STATUSES.DELIVERY_FAILED
   ) {
     return (
-      <Text variant="caption" color={Colors.brick}>
+      <Text variant="caption" color={Colors.errorText}>
         {labels[status]}
       </Text>
     );
@@ -33,7 +33,7 @@ function FulfilmentStepperComponent({ status, audience = 'other' }: FulfilmentSt
         <Text
           key={step}
           variant="caption"
-          color={stepIndex <= currentIndex ? Colors.navy : Colors.subtle}
+          color={stepIndex <= currentIndex ? Colors.text : Colors.textSubtle}
         >
           {stepIndex > 0 ? ' → ' : ''}
           {step === ORDER_VENDOR_GROUP_STATUSES.PENDING && audience === 'customer'

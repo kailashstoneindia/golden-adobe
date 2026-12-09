@@ -29,7 +29,7 @@ export default function DeliveryJobScreen() {
   if (jobQuery.isLoading) {
     return (
       <DemoScreen title="Delivery" showBack>
-        <Text variant="body" color={Colors.inkSoft}>
+        <Text variant="body" color={Colors.textMuted}>
           Loading delivery…
         </Text>
       </DemoScreen>
@@ -74,7 +74,7 @@ export default function DeliveryJobScreen() {
       />
 
       <Card style={styles.card}>
-        <Text variant="label" color={Colors.inkSoft}>
+        <Text variant="label" color={Colors.textMuted}>
           Items
         </Text>
         {job.items.map((item) => (
@@ -109,7 +109,7 @@ function JobTimeline({ job }: Readonly<{ job: DeliveryJobDto }>) {
   return (
     <Card style={styles.card}>
       {lines.map((line) => (
-        <Text key={line} variant="caption" color={Colors.inkSoft}>
+        <Text key={line} variant="caption" color={Colors.textMuted}>
           {line}
         </Text>
       ))}

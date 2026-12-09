@@ -54,7 +54,7 @@ export const TextInput = forwardRef<RNTextInput, TextInputProps>(function TextIn
       {label ? <RNText style={styles.label}>{label}</RNText> : null}
       <RNTextInput
         ref={ref}
-        placeholderTextColor={Colors.subtle}
+        placeholderTextColor={Colors.textSubtle}
         style={[
           styles.input,
           focused && styles.inputFocused,
@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   label: {
     fontFamily: FontFamily.inter.semibold,
     fontSize: 12,
-    color: Colors.inkSoft,
+    color: Colors.textMuted,
     marginBottom: Spacing.xs + 2,
     ...Platform.select({ android: { includeFontPadding: false }, default: {} }),
   },
@@ -101,42 +101,42 @@ const styles = StyleSheet.create({
     width: '100%',
     backgroundColor: Colors.white,
     borderWidth: 1.5,
-    borderColor: Colors.line,
+    borderColor: Colors.border,
     borderRadius: Radius.md,
     paddingVertical: Spacing.md,
     paddingHorizontal: Spacing.md + 2,
     fontFamily: FontFamily.inter.regular,
     fontSize: 15,
-    color: Colors.ink,
+    color: Colors.text,
     ...Platform.select({
       android: { includeFontPadding: false, textAlignVertical: 'center' as const },
       default: {},
     }),
   },
   inputFocused: {
-    borderColor: Colors.sky,
+    borderColor: Colors.primary,
   },
   inputError: {
-    borderColor: Colors.brick,
+    borderColor: Colors.errorText,
   },
   doneBar: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
     paddingHorizontal: Spacing.lg,
     paddingVertical: Spacing.sm,
-    backgroundColor: Colors.cream,
+    backgroundColor: Colors.canvas,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: Colors.line,
+    borderTopColor: Colors.border,
   },
   doneText: {
     fontFamily: FontFamily.inter.semibold,
     fontSize: 16,
-    color: Colors.sky,
+    color: Colors.primary,
   },
   errorText: {
     fontFamily: FontFamily.inter.medium,
     fontSize: 12,
-    color: Colors.brick,
+    color: Colors.errorText,
     marginTop: Spacing.xs + 2,
     ...Platform.select({ android: { includeFontPadding: false }, default: {} }),
   },
