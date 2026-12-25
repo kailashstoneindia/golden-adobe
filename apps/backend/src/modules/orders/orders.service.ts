@@ -421,7 +421,28 @@ export class OrdersService {
       include: ADMIN_ORDER_DISPLAY_INCLUDE,
       order: [['createdAt', 'DESC']],
     });
-    return orders.map(toAdminOrderDto);
+    const flagged = await this.refundAttentionOrderIds(orders.map((order) => order.id));
+    return orders.map((order) => toAdminOrderDto(order, flagged.has(order.id)));
+  }
+
+  // Decision 0054, "fix before live". A failed partial refund leaves the order
+  // confirmed, and one Razorpay never accepts stays requested, so neither is
+  // visible in the order's status.
+  private async refundAttentionOrderIds(orderIds: string[]): Promise<Set<string>> {
+    if (orderIds.length === 0) {
+      return new Set();
+    }
+    const rows = await this.sequelize.query<{ order_id: string }>(
+      `SELECT DISTINCT r.order_id FROM refunds r
+        WHERE r.order_id IN (:orderIds)
+          AND ((r.status = 'requested' AND r.created_at < now() - interval '1 hour')
+            OR (r.status = 'failed' AND NOT EXISTS (
+                  SELECT 1 FROM refunds later
+                   WHERE later.order_id = r.order_id AND later.status <> 'failed'
+                     AND later.created_at > r.created_at)))`,
+      { replacements: { orderIds }, type: QueryTypes.SELECT },
+    );
+    return new Set(rows.map((row) => row.order_id));
   }
 
   async getForAdmin(orderId: string): Promise<AdminOrderDto> {
@@ -431,7 +452,8 @@ export class OrdersService {
     if (!order) {
       throw new NotFoundException('order not found');
     }
-    return toAdminOrderDto(order);
+    const flagged = await this.refundAttentionOrderIds([order.id]);
+    return toAdminOrderDto(order, flagged.has(order.id));
   }
 
   // Admin may cancel from pending_payment (nothing was ever charged — same

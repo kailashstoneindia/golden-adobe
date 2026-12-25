@@ -90,14 +90,27 @@ Order statuses become `pending_payment | confirmed | cancelled | refund_required
 
 ## Open questions
 
+- **Vendor payout model: chosen by the owner, 2026-12-25.** Golden Abode collects the full customer payment and pays each vendor later. How the money is held and sent is still open (next item), and so are: when a vendor is paid (for example, some days after delivery), our commission, and who bears the Razorpay fee and refunds. Nothing in the code records what a vendor is owed or has been paid.
 - **Vendor payout legality (launch blocker, not code).** Does collecting for vendors into the platform's account and paying them by hand comply with RBI's 2025 PA Master Direction (paras 10(b), 13(f))? Or is Razorpay Route required? Who carries refunds, disputes and settlement shortfalls? This needs a lawyer or payments compliance specialist.
 - **Published cancellation and refund policy.** E-Commerce Rules 2020, Rule 4(8) (symmetric cancellation charges) and Rule 4(10) (refund "within a reasonable period"). This needs its own decision record. The proposed SLA is "refund initiated within 2 business days".
 - **COD.** Out of scope here. The `refunds` table allows `rail = 'manual_payout'` so COD can reuse it later.
 - **Checkout retry after a lost response** (a retry gets "cart is empty"). Deferred as D1 in `docs/research/payments/reports/Payment MVP scope.md`.
-- **Fix before live payments:**
-  - **Server-side refund request dedupe.** The admin form blocks a second click while the first request is in flight, but the idempotency key is generated per request on the server. A resubmit after a lost response can still create a second _partial_ refund. Fix: a client-generated request id per form, stored unique.
-  - **Failed partial refunds need an admin work queue.** When the sync marks a partial refund `failed`, the order stays `confirmed` and the failure shows only in that order's refund history and a log line. Add a "Refund failed" filter (or equivalent queue) on the admin orders page. Interim control: the weekly recon export's `refunds_failed_paise` column (a nonzero amount with no later processed refund is a promised refund that did not happen).
-  - **Persistent 409 on refund.** Every 409 is treated as "in progress" and retried, so a non-transient 409 leaves the refund `requested` and the order `refund_pending` until someone looks. Add an alert or escalate after a maximum age.
+- **Fix before live payments: done 2026-12-25** (branch `fix/razorpay-live-readiness`), after the first runs against a Razorpay test account:
+  - **Refund request dedupe.** The admin form sends a `requestId`, stored unique in `refunds.client_request_id`. A resend returns the recorded refund; the same id with different details gets 409. The form keeps the id after a lost response and renews it after any clear answer.
+  - **Failed and stuck refunds are visible.** `AdminOrderDto.refundNeedsAttention` is true when a refund failed with none made since, or has been `requested` for over an hour. The orders page marks these and has a "Refund problem" filter.
+  - **Persistent 409.** Razorpay also sends 409 when a key was already used with a different body. That is now a client error, not a retry. Other 409s are still retried, and show under "Refund problem" after an hour.
+  - **Low balance.** Razorpay refuses a refund above the account balance with only "invalid request sent". The admin now sees the likely cause.
+- **Still open before live payments:**
+
+  | Item                                                                            | Needs                                                       |
+  | ------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+  | T2 capture-window timing, T4 abandoned UPI                                      | Timed manual runs                                           |
+  | T7 webhook retry                                                                | A public URL and a webhook set up in the Razorpay dashboard |
+  | T8 Checkout timeout                                                             | A device build with `react-native-razorpay`                 |
+  | T1 on the live account                                                          | KYC                                                         |
+  | A payment that stays `created` holds its stock, with no upper limit in our code | T4's result, then decide on a limit                         |
+  | A balance float for refunds                                                     | A business decision on the amount                           |
+
 - **Deferred past merge:**
   - **Vendors can't see that an order is being refunded.** `OrderVendorGroupDto` doesn't expose the parent order's status, so a vendor sees "Confirmed" under a `refund_pending` order until they press Ship.
   - **A capture after a cancel whose webhook never arrives** is found only by the weekly reconciliation step that compares Razorpay's payments export. The sweep does not re-check cancelled orders.

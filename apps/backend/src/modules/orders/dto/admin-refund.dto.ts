@@ -18,4 +18,11 @@ export class AdminRefundDto {
   @IsOptional()
   @IsUUID()
   vendorGroupId?: string;
+
+  @ApiPropertyOptional({
+    description: 'One UUID per intended refund. Resending the same id never refunds twice.',
+  })
+  @IsOptional()
+  @IsUUID()
+  requestId?: string;
 }

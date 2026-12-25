@@ -17,6 +17,7 @@ import {
   ORDER_STATUS_FILTER_OPTIONS,
   ORDER_STATUS_FILTERS,
   ORDER_STATUS_LABELS,
+  REFUND_PROBLEM_LABEL,
 } from '@/constants/order.constants';
 import type { OrderStatusFilter } from '@/constants/order.constants';
 import {
@@ -102,7 +103,7 @@ export function OrdersPage() {
         return 'failed';
       }
       setRefundNotice({ tone: 'pending', text: ERROR_MESSAGES.refundMaybeRecorded });
-      return 'pending';
+      return 'unknown';
     }
   };
 
@@ -213,7 +214,12 @@ export function OrdersPage() {
                 >
                   <td>{order.orderNumber}</td>
                   <ContactCell contact={order.customer} />
-                  <td>{labelFor(ORDER_STATUS_LABELS, order.status)}</td>
+                  <td>
+                    {labelFor(ORDER_STATUS_LABELS, order.status)}
+                    {order.refundNeedsAttention ? (
+                      <p className={styles.error}>{REFUND_PROBLEM_LABEL}</p>
+                    ) : null}
+                  </td>
                   <td
                     data-tone={
                       needsDeliveryAttention(order.status, order.vendorGroups)
@@ -265,6 +271,11 @@ function filterOrders(orders: AdminOrderDto[], filter: OrderStatusFilter): Admin
   }
   if (filter === ORDER_STATUS_FILTERS.REFUND_IN_PROGRESS) {
     return orders.filter((order) => order.status === ORDER_STATUSES.REFUND_PENDING);
+  }
+  if (filter === ORDER_STATUS_FILTERS.REFUND_PROBLEM) {
+    return orders
+      .filter((order) => order.refundNeedsAttention)
+      .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   }
   return orders;
 }

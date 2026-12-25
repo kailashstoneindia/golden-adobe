@@ -69,6 +69,7 @@ export class AdminOrdersController {
     status: 400,
     description: 'Refund not allowed, or Razorpay rejected or reported it as failed',
   })
+  @ApiResponse({ status: 409, description: 'requestId already used for a different refund' })
   async refund(
     @Param('id') id: string,
     @Body() dto: AdminRefundDto,
@@ -81,6 +82,7 @@ export class AdminOrdersController {
       reason: dto.reason,
       amountPaise: dto.amountPaise,
       vendorGroupId: dto.vendorGroupId,
+      requestId: dto.requestId,
     });
     // The row is kept (failed, and retryable); the order has already followed it.
     if (refund.status === RefundStatus.FAILED) {

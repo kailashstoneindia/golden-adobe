@@ -38,7 +38,8 @@ describe('OrdersService', () => {
     orderModelMock = { findByPk: jest.fn(), findOne: jest.fn(), findAll: jest.fn() };
     groupModelMock = { update: jest.fn(), findByPk: jest.fn(), findOne: jest.fn() };
     paymentEventModelMock = { findAll: jest.fn() };
-    sequelizeMock = { transaction: jest.fn(), query: jest.fn() };
+    // Admin reads end with the refund-attention lookup; no rows means none.
+    sequelizeMock = { transaction: jest.fn(), query: jest.fn().mockResolvedValue([]) };
     notificationsMock = { sendOrderStatusChanged: jest.fn() };
     customersServiceMock = { resolveCustomerByUserId: jest.fn() };
     artisanModelMock = { findOne: jest.fn() };
@@ -225,6 +226,11 @@ describe('OrdersService', () => {
   });
 
   describe('adminCancel', () => {
+    const sqlTouchingStock = () =>
+      sequelizeMock.query.mock.calls
+        .map(([sql]) => String(sql))
+        .filter((sql) => /inventory|order_items/i.test(sql));
+
     it('cancels a pending_payment order through the shared release, which frees its reservations', async () => {
       orderModelMock.findByPk.mockResolvedValue({
         id: 'order-1',
@@ -238,7 +244,7 @@ describe('OrdersService', () => {
       expect(orderPaymentMock.releaseAndCancel).toHaveBeenCalledWith('order-1');
       // The release itself is OrderPaymentService's (covered against real
       // Postgres in payment-cancellation.spec); nothing is released here.
-      expect(sequelizeMock.query).not.toHaveBeenCalled();
+      expect(sqlTouchingStock()).toEqual([]);
     });
 
     it('rejects cancelling a confirmed order that has not been refunded', async () => {
@@ -258,10 +264,8 @@ describe('OrdersService', () => {
         status: OrderStatus.REFUNDED,
       });
       sequelizeMock.transaction.mockImplementation(async (cb: any) => cb(mockTransaction));
-      // Only the lock-read and the status UPDATE should run — no SELECT of
-      // order_items, no inventory UPDATE. If the fix regresses,
-      // sequelizeMock.query gets a third call this test never configured a
-      // resolution for, which surfaces as an unhandled rejection.
+      // The lock-read and the status UPDATE run — no SELECT of order_items, no
+      // inventory UPDATE.
       sequelizeMock.query
         .mockResolvedValueOnce([{ status: OrderStatus.REFUNDED }])
         .mockResolvedValueOnce([[], 1]);
@@ -269,7 +273,7 @@ describe('OrdersService', () => {
       const result = await service.adminCancel('order-1');
 
       expect(result.status).toBe(OrderStatus.CANCELLED);
-      expect(sequelizeMock.query).toHaveBeenCalledTimes(2);
+      expect(sqlTouchingStock()).toEqual([]);
     });
 
     it('rejects cancelling a pending_payment order that was confirmed after the advisory read', async () => {

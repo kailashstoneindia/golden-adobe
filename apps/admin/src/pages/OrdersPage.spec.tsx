@@ -17,6 +17,7 @@ import { server } from '@/test/server';
 import { OrdersPage } from './OrdersPage';
 
 const BASE = '/api/admin/orders';
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
 function order(over: Partial<AdminOrderDto> = {}): AdminOrderDto {
   return {
@@ -48,6 +49,7 @@ function order(over: Partial<AdminOrderDto> = {}): AdminOrderDto {
     customerFullName: 'Asha Rao Kumar',
     itemCount: 0,
     hireRequestId: null,
+    refundNeedsAttention: false,
     ...over,
   };
 }
@@ -174,6 +176,22 @@ function renderPage(path = '/') {
     </QueryClientProvider>,
   );
 }
+
+describe('OrdersPage refund problems', () => {
+  it('marks an order whose refund needs attention and filters to it', async () => {
+    orders = [order({ id: 'fine' }), order({ id: 'stuck', refundNeedsAttention: true })];
+    useHandlers();
+    const user = userEvent.setup();
+    renderPage();
+
+    const row = (await screen.findByText('stuck')).closest('tr')!;
+    expect(within(row).getByText('Refund problem')).toBeInTheDocument();
+
+    await user.selectOptions(screen.getByLabelText('Status filter'), 'Refund problem');
+    expect(screen.getByText('stuck')).toBeInTheDocument();
+    expect(screen.queryByText('fine')).not.toBeInTheDocument();
+  });
+});
 
 describe('OrdersPage refunds', () => {
   beforeEach(() => {
@@ -309,7 +327,11 @@ describe('OrdersPage refunds', () => {
     await user.click(screen.getByRole('button', { name: 'Refund' }));
 
     await waitFor(() => expect(refundBodies).toHaveLength(1));
-    expect(refundBodies[0]).toEqual({ amountPaise: 25050, reason: 'Vendor cancelled' });
+    expect(refundBodies[0]).toEqual({
+      amountPaise: 25050,
+      reason: 'Vendor cancelled',
+      requestId: expect.stringMatching(UUID),
+    });
   });
 
   it('sends only the reason for a refund_required order so the server refunds it in full', async () => {
@@ -322,7 +344,10 @@ describe('OrdersPage refunds', () => {
     await user.click(screen.getByRole('button', { name: 'Refund' }));
 
     await waitFor(() => expect(refundBodies).toHaveLength(1));
-    expect(refundBodies[0]).toEqual({ reason: 'Late payment' });
+    expect(refundBodies[0]).toEqual({
+      reason: 'Late payment',
+      requestId: expect.stringMatching(UUID),
+    });
   });
 
   it('sends one request when Refund is clicked twice before the first settles', async () => {
@@ -532,6 +557,28 @@ describe('OrdersPage refunds', () => {
         expect(screen.getByRole('button', { name: 'Refund' })).toBeDisabled();
       },
     );
+
+    it.each([
+      ['keeps the request id after a lost response', 504, true],
+      ['uses a new request id after a clear refusal', 400, false],
+      ['uses a new request id after a recorded refund', 200, false],
+    ])('%s', async (_label, status, isSame) => {
+      refundReply = { status, message: 'nope', orderStatus: 'confirmed' };
+      const user = await openConfirmedWithEarlierRefund();
+      const button = () => screen.getByRole('button', { name: 'Refund' });
+      await user.click(button());
+      await waitFor(() => expect(refundBodies).toHaveLength(1));
+      await waitFor(() => expect(screen.getByLabelText('Refund reason')).toBeEnabled());
+
+      await user.clear(screen.getByLabelText('Refund reason'));
+      await user.type(screen.getByLabelText('Refund reason'), 'Vendor cancelled');
+      await waitFor(() => expect(button()).toBeEnabled());
+      await user.click(button());
+      await waitFor(() => expect(refundBodies).toHaveLength(2));
+
+      const [first, second] = refundBodies as { requestId: string }[];
+      expect(first.requestId === second.requestId).toBe(isSame);
+    });
 
     it('on 400 shows the status the server moved the order to, with the amount locked', async () => {
       refundReply = {

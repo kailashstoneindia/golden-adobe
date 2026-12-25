@@ -43,7 +43,11 @@ export const ORDER_STATUS_FILTERS = {
   ALL: 'all',
   NEEDS_REFUND: 'needs_refund',
   REFUND_IN_PROGRESS: 'refund_in_progress',
+  REFUND_PROBLEM: 'refund_problem',
 } as const;
+
+// A refund that failed or got stuck (AdminOrderDto.refundNeedsAttention).
+export const REFUND_PROBLEM_LABEL = 'Refund problem';
 
 export type OrderStatusFilter = (typeof ORDER_STATUS_FILTERS)[keyof typeof ORDER_STATUS_FILTERS];
 
@@ -51,6 +55,7 @@ export const ORDER_STATUS_FILTER_OPTIONS: { value: OrderStatusFilter; label: str
   { value: ORDER_STATUS_FILTERS.ALL, label: 'All' },
   { value: ORDER_STATUS_FILTERS.NEEDS_REFUND, label: 'Needs refund' },
   { value: ORDER_STATUS_FILTERS.REFUND_IN_PROGRESS, label: 'Refund in progress' },
+  { value: ORDER_STATUS_FILTERS.REFUND_PROBLEM, label: REFUND_PROBLEM_LABEL },
 ];
 
 export const REFUND_RAIL_LABELS: Record<RefundRail, string> = {
