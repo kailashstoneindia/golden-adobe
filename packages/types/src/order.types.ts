@@ -241,4 +241,6 @@ export type AdminRefundRequest = {
   reason: string;
   amountPaise?: number;
   vendorGroupId?: string;
+  // One UUID per intended refund. Resending the same id never refunds twice.
+  requestId?: string;
 };

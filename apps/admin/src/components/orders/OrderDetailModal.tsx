@@ -44,6 +44,11 @@ export function OrderDetailModal({
   const [overrideStatus, setOverrideStatus] = useState(VENDOR_GROUP_STATUS_OPTIONS[0]);
   const [overrideReason, setOverrideReason] = useState('');
   const eventsQuery = usePaymentEventsQuery(order.id, isEventsOpen);
+  // Names the refund being asked for. Replaced only once the server has
+  // answered, so a resubmit after a lost response is recognised as the same
+  // one. Held here because the form below is rebuilt when the order changes,
+  // which is exactly what follows a lost response.
+  const refundRequestIdRef = useRef<string>(crypto.randomUUID());
   const refundsQuery = useOrderRefundsQuery(
     order.id,
     order.status !== ORDER_STATUSES.PENDING_PAYMENT,
@@ -140,6 +145,7 @@ export function OrderDetailModal({
                 refundsQuery.isSuccess ? 'loaded' : refundsQuery.isError ? 'failed' : 'loading'
               }
               isSubmitting={isSubmitting}
+              requestIdRef={refundRequestIdRef}
               onRefund={onRefund}
             />
           ) : null}
@@ -237,7 +243,14 @@ export function OrderDetailModal({
   );
 }
 
-function RefundForm({ order, refunds, historyStatus, isSubmitting, onRefund }: RefundFormProps) {
+function RefundForm({
+  order,
+  refunds,
+  historyStatus,
+  isSubmitting,
+  requestIdRef,
+  onRefund,
+}: RefundFormProps) {
   const [amountInput, setAmountInput] = useState<string | null>(null);
   const [reason, setReason] = useState('');
   // Two clicks can land before the button re-renders as disabled; a refund
@@ -280,7 +293,11 @@ function RefundForm({ order, refunds, historyStatus, isSubmitting, onRefund }: R
       const outcome = await onRefund(order.id, {
         reason: trimmedReason,
         ...(isLocked ? {} : { amountPaise }),
+        requestId: requestIdRef.current,
       });
+      if (outcome !== 'unknown') {
+        requestIdRef.current = crypto.randomUUID();
+      }
       if (outcome !== 'failed') {
         // Back to the default, which follows the refetched history.
         setAmountInput(null);

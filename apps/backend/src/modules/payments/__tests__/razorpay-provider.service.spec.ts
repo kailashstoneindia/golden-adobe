@@ -205,10 +205,33 @@ describe('RazorpayProviderService (decision 0054 provider surface)', () => {
       { error: { code: 'BAD_REQUEST_ERROR', description: 'bad amount' } },
       'client',
     ],
-    // Razorpay's exact 409 wording is unverified (checklist T5), so every 409
-    // is treated as the keyed request still being processed.
+    // Both 409 wordings below were recorded from Razorpay test mode (checklist
+    // T5, 2026-12-25). Only the first is transient.
     [
-      'a 409 with any other description to conflict_in_progress',
+      'a 409 for a concurrent request to conflict_in_progress',
+      409,
+      {
+        error: {
+          code: 'BAD_REQUEST_ERROR',
+          description: 'Another request with the same idempotency key is still in progress.',
+        },
+      },
+      'conflict_in_progress',
+    ],
+    [
+      'a 409 for a reused key with a different body to client',
+      409,
+      {
+        error: {
+          code: 'BAD_REQUEST_ERROR',
+          description:
+            'Different request with the same idempotency key has already been processed.',
+        },
+      },
+      'client',
+    ],
+    [
+      'a 409 with an unknown description to conflict_in_progress',
       409,
       { error: { code: 'BAD_REQUEST_ERROR', description: 'already refunded' } },
       'conflict_in_progress',
@@ -265,6 +288,21 @@ describe('RazorpayProviderService (decision 0054 provider surface)', () => {
     await expect(service.fetchOrderPayments('order_1')).rejects.toMatchObject({
       name: 'ProviderRequestError',
       kind,
+    });
+  });
+
+  // Razorpay test mode, 2026-12-25: a refund one paisa above the account
+  // balance is refused with only "invalid request sent".
+  it('explains the vague error Razorpay gives when the balance is too low', async () => {
+    global.fetch = jest.fn().mockResolvedValue(
+      jsonResponse(400, {
+        error: { code: 'BAD_REQUEST_ERROR', description: 'invalid request sent' },
+      }),
+    ) as unknown as typeof fetch;
+
+    await expect(service.createRefund(refundParams)).rejects.toMatchObject({
+      kind: 'client',
+      message: expect.stringMatching(/balance.*invalid request sent/i),
     });
   });
 

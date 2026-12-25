@@ -19,10 +19,16 @@ const REFUND_PAGE_SIZE = 100;
 // this many pages means the API is not honouring `skip`.
 const REFUND_MAX_PAGES = 50;
 
-// No real Razorpay merchant account exists in this project as of 2026-10-09
-// (decision 0042, rules 8-9). This implementation is written and
-// unit-testable (next task) against the SDK's documented behavior, but has
-// never been run against a live account. RAZORPAY_KEY_ID/KEY_SECRET/
+// Razorpay's own wording, recorded in test mode on 2026-12-25 (checklist T5).
+const REUSED_KEY_MESSAGE = 'different request with the same idempotency key';
+// All Razorpay says when a refund is larger than the account balance. It keeps
+// its fee and settles the rest to the bank, so this is common, not exotic.
+const VAGUE_REFUND_ERROR = 'invalid request sent';
+const LOW_BALANCE_HINT =
+  'Razorpay refused this refund. The usual cause is a Razorpay balance lower than the refund amount: add funds in the Razorpay dashboard, then try again.';
+
+// Run against a Razorpay test account since 2026-12-25; never yet against a
+// live one (docs/payments-test-mode-checklist.md). RAZORPAY_KEY_ID/KEY_SECRET/
 // WEBHOOK_SECRET are read from config and may be empty strings in dev.
 //
 // The SDK's own constructor throws synchronously when key_id is empty
@@ -124,10 +130,11 @@ export class RazorpayProviderService implements PaymentProviderService {
     if (status >= 500 || status === 408 || status === 429) {
       return new ProviderRequestError('server', message, status, code);
     }
-    // Razorpay answers 409 while the first request carrying the same
-    // X-Refund-Idempotency key is still being processed (decision 0054). The
-    // exact description is unverified, so every 409 counts.
-    if (status === 409) {
+    // Razorpay sends 409 for two things: the first request with this
+    // X-Refund-Idempotency key is still running (retry), or the key was already
+    // used with a different body (permanent: retrying would never end). Any
+    // unknown wording is retried, the choice that cannot refund twice.
+    if (status === 409 && !message.toLowerCase().includes(REUSED_KEY_MESSAGE)) {
       return new ProviderRequestError('conflict_in_progress', message, status, code);
     }
     return new ProviderRequestError('client', message, status, code);
@@ -229,11 +236,12 @@ export class RazorpayProviderService implements PaymentProviderService {
     if (!res.ok) {
       const error = (body as { error?: { code?: string; description?: string } } | undefined)
         ?.error;
-      throw this.classify(
-        res.status,
-        error?.description ?? `Razorpay createRefund failed with ${res.status}`,
-        error?.code,
-      );
+      const description = error?.description ?? `Razorpay createRefund failed with ${res.status}`;
+      const message =
+        res.status === 400 && description.toLowerCase() === VAGUE_REFUND_ERROR
+          ? `${LOW_BALANCE_HINT} (Razorpay said: "${description}")`
+          : description;
+      throw this.classify(res.status, message, error?.code);
     }
     // A 2xx whose body is unusable means the refund may exist at Razorpay but
     // we cannot tell. Retryable: the stable idempotency key returns the same

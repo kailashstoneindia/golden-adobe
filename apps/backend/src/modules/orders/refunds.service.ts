@@ -1,5 +1,12 @@
 import { randomUUID } from 'crypto';
-import { BadRequestException, Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Inject,
+  Injectable,
+  Logger,
+  NotFoundException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/sequelize';
 import { Cron, CronExpression } from '@nestjs/schedule';
@@ -34,6 +41,8 @@ const RETRYABLE_KINDS: ProviderErrorKind[] = [
 
 const REFUND_EXCEEDS_MESSAGE = 'refund exceeds the refundable amount';
 const GROUP_REFUND_EXCEEDS_MESSAGE = "refund exceeds this vendor group's refundable amount";
+const REQUEST_ID_REUSED_MESSAGE =
+  'this refund request was already recorded with different details; check the refund history before trying again';
 const MUST_REFUND_IN_FULL_MESSAGE = 'this order must be refunded in full';
 
 type LockedOrder = {
@@ -79,6 +88,7 @@ export class RefundsService {
     reason: string;
     amountPaise?: number;
     vendorGroupId?: string;
+    requestId?: string;
   }): Promise<RefundDto> {
     // Step A: record the refund and project the order status, in one
     // transaction holding the order's row lock. Committed before Razorpay is
@@ -87,6 +97,13 @@ export class RefundsService {
       const order = await this.lockOrder(input.orderId, t);
       if (!order) {
         throw new NotFoundException('order not found');
+      }
+      // Read under the order's lock, so two sends of one request cannot both
+      // miss it. Checked before the amount: a resend of a full refund would
+      // otherwise be told there is nothing left to refund.
+      const recorded = await this.findByRequestId(input, t);
+      if (recorded) {
+        return { refund: recorded, transition: null };
       }
       if (!REFUNDABLE_ORDER_STATUSES.includes(order.status) || !order.razorpay_payment_id) {
         throw new BadRequestException('order has no captured payment to refund');
@@ -160,12 +177,17 @@ export class RefundsService {
           status: RefundStatus.REQUESTED,
           reason: input.reason,
           createdBy: input.adminUserId,
+          clientRequestId: input.requestId ?? null,
         },
         { transaction: t },
       );
       const projected = await this.project(order, t);
       return { refund: created, transition: projected };
     });
+    if (!transition) {
+      // Already recorded: its first request or the sync job is settling it.
+      return toRefundDto(refund);
+    }
     await this.notifyIfRefunded(transition);
 
     // Step B: Razorpay, with no transaction held. One attempt only: the retries
@@ -175,6 +197,30 @@ export class RefundsService {
 
     const latest = await this.refundModel.findByPk(refund.id);
     return toRefundDto(latest ?? refund);
+  }
+
+  private async findByRequestId(
+    input: { orderId: string; requestId?: string; amountPaise?: number; vendorGroupId?: string },
+    t: Transaction,
+  ): Promise<Refund | null> {
+    if (!input.requestId) {
+      return null;
+    }
+    const recorded = await this.refundModel.findOne({
+      where: { clientRequestId: input.requestId },
+      transaction: t,
+    });
+    if (!recorded) {
+      return null;
+    }
+    const sameRefund =
+      recorded.orderId === input.orderId &&
+      recorded.orderVendorGroupId === (input.vendorGroupId ?? null) &&
+      (input.amountPaise === undefined || recorded.amountPaise === input.amountPaise);
+    if (!sameRefund) {
+      throw new ConflictException(REQUEST_ID_REUSED_MESSAGE);
+    }
+    return recorded;
   }
 
   async listForOrder(orderId: string): Promise<AdminRefundRowDto[]> {

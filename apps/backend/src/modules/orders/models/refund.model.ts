@@ -28,6 +28,7 @@ export type RefundCreationAttributes = Pick<
   | 'status'
   | 'reason'
   | 'createdBy'
+  | 'clientRequestId'
 >;
 
 // Decision 0054. One row per refund attempt; the row is written before
@@ -84,6 +85,10 @@ export class Refund extends Model<Refund, RefundCreationAttributes> {
 
   @Column({ type: DataType.UUID, allowNull: false, field: 'created_by' })
   declare createdBy: string;
+
+  // The admin form's id for this refund; unique, so a resend is recognised.
+  @Column({ type: DataType.UUID, allowNull: true, unique: true, field: 'client_request_id' })
+  declare clientRequestId: string | null;
 
   declare createdAt: Date;
   declare updatedAt: Date;

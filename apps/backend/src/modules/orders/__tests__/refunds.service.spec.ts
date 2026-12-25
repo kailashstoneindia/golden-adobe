@@ -128,6 +128,105 @@ describe('RefundsService (decision 0054)', () => {
     expect(typeof refund.updatedAt).toBe('string');
   });
 
+  describe('client request id', () => {
+    const post = (orderId: string, body: object) =>
+      request(t.app.getHttpServer())
+        .post(`/api/admin/orders/${orderId}/refund`)
+        .set('Authorization', `Bearer ${t.adminToken}`)
+        .send(body);
+
+    it('records one refund when the same request is sent twice, even at once', async () => {
+      const { o, paymentId } = await confirmedOrder();
+      const body = { reason: 'one bag short', amountPaise: 10000, requestId: randomUUID() };
+
+      const replies = await Promise.all([post(o.orderId, body), post(o.orderId, body)]);
+      const later = await post(o.orderId, body);
+
+      expect(replies.every((r) => r.status === 200 || r.status === 202)).toBe(true);
+      expect(later.status).toBe(200);
+      expect(await refundRows(o)).toHaveLength(1);
+      expect(t.provider.createRefundCalls.filter((c) => c.paymentId === paymentId)).toHaveLength(1);
+    });
+
+    it('refuses a reused id with a different amount', async () => {
+      const { o } = await confirmedOrder();
+      const requestId = randomUUID();
+      await post(o.orderId, { reason: 'one bag short', amountPaise: 10000, requestId });
+
+      const res = await post(o.orderId, { reason: 'one bag short', amountPaise: 20000, requestId });
+
+      expect(res.status).toBe(409);
+      expect(await refundRows(o)).toHaveLength(1);
+    });
+
+    it('refuses an id already used on another order', async () => {
+      const first = await confirmedOrder();
+      const second = await confirmedOrder();
+      const requestId = randomUUID();
+      await post(first.o.orderId, { reason: 'one bag short', amountPaise: 10000, requestId });
+
+      const res = await post(second.o.orderId, {
+        reason: 'one bag short',
+        amountPaise: 10000,
+        requestId,
+      });
+
+      expect(res.status).toBe(409);
+      expect(await refundRows(second.o)).toHaveLength(0);
+    });
+
+    it('still allows two deliberate refunds of the same amount', async () => {
+      const { o } = await confirmedOrder();
+      const body = { reason: 'one bag short', amountPaise: 10000 };
+      await post(o.orderId, { ...body, requestId: randomUUID() });
+      await post(o.orderId, { ...body, requestId: randomUUID() });
+      expect(await refundRows(o)).toHaveLength(2);
+    });
+  });
+
+  describe('refundNeedsAttention', () => {
+    const flag = async (o: SeededOrder) => {
+      const orders = t.moduleRef.get(OrdersService);
+      const one = await orders.getForAdmin(o.orderId);
+      const listed = (await orders.listForAdmin()).find((order) => order.id === o.orderId);
+      expect(listed?.refundNeedsAttention).toBe(one.refundNeedsAttention);
+      return one.refundNeedsAttention;
+    };
+    const partial = (o: SeededOrder) =>
+      service.requestRefund({
+        orderId: o.orderId,
+        adminUserId: t.adminUserId,
+        reason: 'one bag short',
+        amountPaise: 10000,
+      });
+
+    it('flags a failed partial refund until a later one goes through', async () => {
+      const { o } = await confirmedOrder();
+      expect(await flag(o)).toBe(false);
+
+      t.provider.refundOutcome({ error: 'client' });
+      await expect(partial(o)).rejects.toThrow();
+      expect(await orderStatus(o)).toBe('confirmed');
+      expect(await flag(o)).toBe(true);
+
+      await partial(o);
+      expect(await flag(o)).toBe(false);
+    });
+
+    it('flags a refund Razorpay has not accepted for an hour', async () => {
+      const { o } = await confirmedOrder();
+      t.provider.refundOutcome({ error: 'server' });
+      await partial(o);
+      expect(await flag(o)).toBe(false);
+
+      await t.query(
+        `UPDATE refunds SET created_at = now() - interval '61 minutes' WHERE order_id = :id`,
+        { id: o.orderId },
+      );
+      expect(await flag(o)).toBe(true);
+    });
+  });
+
   it('submits a full refund once with a stored 32-char key and receipt rf_<hex>_1', async () => {
     const { o, paymentId } = await confirmedOrder();
     t.provider.refundOutcome('pending');
