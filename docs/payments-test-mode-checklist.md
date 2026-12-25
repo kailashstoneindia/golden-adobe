@@ -2,6 +2,8 @@
 
 **No live payments until every row passes (decision 0054).**
 
+Which payment problems are handled, and which are not: [payments-problem-coverage.md](payments-problem-coverage.md).
+
 Run these against a Razorpay test account (T1 also on the live account after KYC). Record the result, date and tester for each row.
 
 | #   | Check                                                                                                                                                                                                                                                                | How | Expected                                                                                                                                                               | Result                                                                                                                                                                                                                      | Date       | Tester      |

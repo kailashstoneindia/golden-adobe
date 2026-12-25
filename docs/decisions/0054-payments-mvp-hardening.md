@@ -100,7 +100,7 @@ Order statuses become `pending_payment | confirmed | cancelled | refund_required
   - **Failed and stuck refunds are visible.** `AdminOrderDto.refundNeedsAttention` is true when a refund has been `requested` for over an hour, or failed and no later refund covers it (at least the same amount, for the same vendor group or the whole order) and the order is not refunded or being refunded in full. There is no way yet to dismiss a failed refund the admin decides not to repeat. The orders page marks these and has a "Refund problem" filter.
   - **Persistent 409.** Razorpay also sends 409 when a key was already used with a different body. That is now a client error, not a retry. Other 409s are still retried, and show under "Refund problem" after an hour.
   - **Low balance.** Razorpay refuses a refund above the account balance with only "invalid request sent". The admin now sees the likely cause.
-- **Still open before live payments:**
+- **Still open before live payments** (every known problem, handled or not, is listed in [payments-problem-coverage.md](../payments-problem-coverage.md)):
 
   | Item                                                                                                   | Needs                                                       |
   | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
