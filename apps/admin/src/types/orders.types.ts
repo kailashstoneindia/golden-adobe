@@ -6,12 +6,11 @@ import type {
   PaymentEventDto,
   AdminRefundRowDto,
 } from '@golden-abode/types';
-import type { MutableRefObject } from 'react';
 
 // 'done' and 'pending' both mean the refund row exists, so the form is
-// cleared; only 'failed' leaves it as typed for a correction. 'unknown' means
-// the answer was lost: the form clears but keeps its request id, so sending
-// again cannot refund twice.
+// cleared; 'failed' leaves it as typed for a correction. 'unknown' means the
+// answer was lost: the form stays as typed and keeps its request id until the
+// refund history shows whether that refund was recorded.
 export type RefundOutcome = 'done' | 'pending' | 'unknown' | 'failed';
 
 export type RefundNotice = {
@@ -46,8 +45,8 @@ export type RefundFormProps = {
   order: AdminOrderDto;
   refunds: AdminRefundRowDto[];
   historyStatus: 'loading' | 'loaded' | 'failed';
+  isHistoryRefreshing: boolean;
   isSubmitting: boolean;
-  requestIdRef: MutableRefObject<string>;
   onRefund: OrderDetailModalProps['onRefund'];
 };
 

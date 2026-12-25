@@ -427,19 +427,25 @@ export class OrdersService {
 
   // Decision 0054, "fix before live". A failed partial refund leaves the order
   // confirmed, and one Razorpay never accepts stays requested, so neither is
-  // visible in the order's status.
+  // visible in the order's status. A failed refund is settled only by a later
+  // one that covers its amount, for the same vendor group or the whole order,
+  // or by the order being refunded in full.
   private async refundAttentionOrderIds(orderIds: string[]): Promise<Set<string>> {
     if (orderIds.length === 0) {
       return new Set();
     }
     const rows = await this.sequelize.query<{ order_id: string }>(
-      `SELECT DISTINCT r.order_id FROM refunds r
+      `SELECT DISTINCT r.order_id FROM refunds r JOIN orders o ON o.id = r.order_id
         WHERE r.order_id IN (:orderIds)
           AND ((r.status = 'requested' AND r.created_at < now() - interval '1 hour')
-            OR (r.status = 'failed' AND NOT EXISTS (
+            OR (r.status = 'failed' AND o.status NOT IN ('refunded', 'refund_pending')
+                AND NOT EXISTS (
                   SELECT 1 FROM refunds later
                    WHERE later.order_id = r.order_id AND later.status <> 'failed'
-                     AND later.created_at > r.created_at)))`,
+                     AND later.created_at > r.created_at
+                     AND later.amount_paise >= r.amount_paise
+                     AND (later.order_vendor_group_id IS NULL
+                       OR later.order_vendor_group_id = r.order_vendor_group_id))))`,
       { replacements: { orderIds }, type: QueryTypes.SELECT },
     );
     return new Set(rows.map((row) => row.order_id));

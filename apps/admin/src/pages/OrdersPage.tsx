@@ -32,6 +32,7 @@ import type { RefundNotice, RefundOutcome } from '@/types/orders.types';
 import { formatDateTime } from '@/utils/date';
 import { deliverySummary, needsDeliveryAttention } from '@/utils/deliverySummary';
 import { formatPaise } from '@/utils/money';
+import { clearRefundAttempt } from '@/utils/refundAttempt';
 
 export function OrdersPage() {
   const [selectedOrder, setSelectedOrderState] = useState<AdminOrderDto | null>(null);
@@ -86,6 +87,8 @@ export function OrdersPage() {
     setRefundNotice(null);
     try {
       const { order: updated, pending } = await refundMutation.mutateAsync({ orderId, body });
+      // Before the refresh, which can rebuild the form from the saved attempt.
+      clearRefundAttempt(orderId);
       updateSelectedOrderIfOpen(updated);
       await refreshSelectedOrder(orderId);
       if (pending) {
@@ -94,13 +97,20 @@ export function OrdersPage() {
       }
       return 'done';
     } catch (error) {
+      const isRefused =
+        error instanceof ApiClientError && error.statusCode >= 400 && error.statusCode < 500;
+      // 409: this request id already names a refund, so the history decides.
+      const isAnswered = isRefused && error.statusCode !== 409;
+      if (isAnswered) {
+        clearRefundAttempt(orderId);
+      }
       await refreshSelectedOrder(orderId);
       // Only a 4xx proves the server refused the refund. A 5xx, a gateway
       // timeout or a dropped connection can arrive after the refund row was
       // written, so resubmitting could refund twice.
-      if (error instanceof ApiClientError && error.statusCode >= 400 && error.statusCode < 500) {
+      if (isRefused) {
         setRefundNotice({ tone: 'error', text: error.message });
-        return 'failed';
+        return isAnswered ? 'failed' : 'unknown';
       }
       setRefundNotice({ tone: 'pending', text: ERROR_MESSAGES.refundMaybeRecorded });
       return 'unknown';

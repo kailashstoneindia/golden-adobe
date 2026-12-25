@@ -125,6 +125,7 @@ describe('RefundsService (decision 0054)', () => {
     expect(refund.createdByName).toBe('Payments Test Admin');
     expect(refund.payoutReference).toBeNull();
     expect(refund.razorpayPaymentId).toMatch(/^pay_/);
+    expect(refund.requestId).toBeNull();
     expect(typeof refund.updatedAt).toBe('string');
   });
 
@@ -145,6 +146,7 @@ describe('RefundsService (decision 0054)', () => {
       expect(replies.every((r) => r.status === 200 || r.status === 202)).toBe(true);
       expect(later.status).toBe(200);
       expect(await refundRows(o)).toHaveLength(1);
+      expect((await service.listForOrder(o.orderId))[0].requestId).toBe(body.requestId);
       expect(t.provider.createRefundCalls.filter((c) => c.paymentId === paymentId)).toHaveLength(1);
     });
 
@@ -210,6 +212,52 @@ describe('RefundsService (decision 0054)', () => {
       expect(await flag(o)).toBe(true);
 
       await partial(o);
+      expect(await flag(o)).toBe(false);
+    });
+
+    it('keeps the flag when a later refund does not cover the failed one', async () => {
+      const { o } = await confirmedOrder();
+      const send = (amountPaise: number, vendorGroupId?: string) =>
+        service.requestRefund({
+          orderId: o.orderId,
+          adminUserId: t.adminUserId,
+          reason: 'one bag short',
+          amountPaise,
+          vendorGroupId,
+        });
+      t.provider.refundOutcome({ error: 'client' });
+      await expect(send(50000)).rejects.toThrow();
+
+      await send(10000);
+      expect(await flag(o)).toBe(true);
+
+      // For one vendor, so it does not settle a refund owed on the whole order.
+      // 10000 is already refunded, so 50000 still fits.
+      await send(50000, o.groupId);
+      expect(await flag(o)).toBe(true);
+    });
+
+    it('drops the flag once the order is refunded in full', async () => {
+      const { o } = await confirmedOrder();
+      t.provider.refundOutcome({ error: 'client' });
+      await expect(
+        service.requestRefund({
+          orderId: o.orderId,
+          adminUserId: t.adminUserId,
+          reason: 'one bag short',
+          amountPaise: 90000,
+        }),
+      ).rejects.toThrow();
+      await partial(o);
+      await service.requestRefund({
+        orderId: o.orderId,
+        adminUserId: t.adminUserId,
+        reason: 'the rest',
+        amountPaise: 80000,
+      });
+      expect(await flag(o)).toBe(true);
+      await partial(o);
+      expect(await orderStatus(o)).toBe('refunded');
       expect(await flag(o)).toBe(false);
     });
 

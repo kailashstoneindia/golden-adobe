@@ -96,20 +96,22 @@ Order statuses become `pending_payment | confirmed | cancelled | refund_required
 - **COD.** Out of scope here. The `refunds` table allows `rail = 'manual_payout'` so COD can reuse it later.
 - **Checkout retry after a lost response** (a retry gets "cart is empty"). Deferred as D1 in `docs/research/payments/reports/Payment MVP scope.md`.
 - **Fix before live payments: done 2026-12-25** (branch `fix/razorpay-live-readiness`), after the first runs against a Razorpay test account:
-  - **Refund request dedupe.** The admin form sends a `requestId`, stored unique in `refunds.client_request_id`. A resend returns the recorded refund; the same id with different details gets 409. The form keeps the id after a lost response and renews it after any clear answer.
-  - **Failed and stuck refunds are visible.** `AdminOrderDto.refundNeedsAttention` is true when a refund failed with none made since, or has been `requested` for over an hour. The orders page marks these and has a "Refund problem" filter.
+  - **Refund request dedupe.** The admin form sends a `requestId`, stored unique in `refunds.client_request_id`. A resend returns the recorded refund; the same id with different details gets 409. The admin page saves the id and the typed form in `sessionStorage` before sending, so closing the popup or reloading does not lose them. After a lost response or a 409 the same id is sent again until the refund history shows that refund (`AdminRefundRowDto.requestId`). The button stays off while that history cannot be loaded.
+  - **Failed and stuck refunds are visible.** `AdminOrderDto.refundNeedsAttention` is true when a refund has been `requested` for over an hour, or failed and no later refund covers it (at least the same amount, for the same vendor group or the whole order) and the order is not refunded or being refunded in full. There is no way yet to dismiss a failed refund the admin decides not to repeat. The orders page marks these and has a "Refund problem" filter.
   - **Persistent 409.** Razorpay also sends 409 when a key was already used with a different body. That is now a client error, not a retry. Other 409s are still retried, and show under "Refund problem" after an hour.
   - **Low balance.** Razorpay refuses a refund above the account balance with only "invalid request sent". The admin now sees the likely cause.
 - **Still open before live payments:**
 
-  | Item                                                                            | Needs                                                       |
-  | ------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-  | T2 capture-window timing, T4 abandoned UPI                                      | Timed manual runs                                           |
-  | T7 webhook retry                                                                | A public URL and a webhook set up in the Razorpay dashboard |
-  | T8 Checkout timeout                                                             | A device build with `react-native-razorpay`                 |
-  | T1 on the live account                                                          | KYC                                                         |
-  | A payment that stays `created` holds its stock, with no upper limit in our code | T4's result, then decide on a limit                         |
-  | A balance float for refunds                                                     | A business decision on the amount                           |
+  | Item                                                                                                   | Needs                                                       |
+  | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
+  | T2 capture-window timing, T4 abandoned UPI                                                             | Timed manual runs                                           |
+  | T7 webhook retry                                                                                       | A public URL and a webhook set up in the Razorpay dashboard |
+  | T8 Checkout timeout                                                                                    | A device build with `react-native-razorpay`                 |
+  | T1 on the live account                                                                                 | KYC                                                         |
+  | A payment that stays `created` holds its stock, with no upper limit in our code                        | T4's result, then decide on a limit                         |
+  | A balance float for refunds                                                                            | A business decision on the amount                           |
+  | No alert reaches a person when a payment or refund has a problem: it is logged and shown in admin only | Choose a channel (email is enough)                          |
+  | Chargebacks are handled only from Razorpay's emails and dashboard                                      | Someone named to watch them; each has a deadline            |
 
 - **Deferred past merge:**
   - **Vendors can't see that an order is being refunded.** `OrderVendorGroupDto` doesn't expose the parent order's status, so a vendor sees "Confirmed" under a `refund_pending` order until they press Ship.

@@ -246,6 +246,7 @@ export class RefundsService {
       createdByName: nameById.get(refund.createdBy) ?? null,
       payoutReference: refund.payoutReference ?? null,
       razorpayPaymentId: refund.razorpayPaymentId ?? null,
+      requestId: refund.clientRequestId ?? null,
       updatedAt: toIsoDate(refund.updatedAt),
     }));
   }
