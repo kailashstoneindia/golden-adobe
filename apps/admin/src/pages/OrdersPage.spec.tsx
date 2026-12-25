@@ -5,7 +5,7 @@ import {
   type AdminRefundRowDto,
 } from '@golden-abode/types';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -69,6 +69,7 @@ function refund(over: Partial<AdminRefundRowDto> = {}): AdminRefundRowDto {
     createdByName: 'Admin Priya',
     payoutReference: null,
     razorpayPaymentId: null,
+    requestId: null,
     updatedAt: '2026-11-02T10:00:00.000Z',
     createdAt: '2026-11-02T10:00:00.000Z',
     ...over,
@@ -98,6 +99,7 @@ let refundReply: {
 };
 
 function useHandlers() {
+  sessionStorage.clear();
   assignments = [];
   assignmentUrls = [];
   server.use(
@@ -125,13 +127,17 @@ function useHandlers() {
       return HttpResponse.json({ success: true, data: refunds[String(params.id)] ?? [] });
     }),
     http.post(`${BASE}/:id/refund`, async ({ params, request }) => {
-      refundBodies.push(await request.json());
+      const body = (await request.json()) as { requestId?: string };
+      refundBodies.push(body);
       if (refundPostGate) {
         await refundPostGate;
       }
       const id = String(params.id);
       if (refundReply.recordRefund) {
-        refunds[id] = [...(refunds[id] ?? []), refundReply.recordRefund];
+        refunds[id] = [
+          ...(refunds[id] ?? []),
+          { ...refundReply.recordRefund, requestId: body.requestId ?? null },
+        ];
       }
       // What the server did to the order before it answered; the list
       // refetch then reports it.
@@ -578,6 +584,76 @@ describe('OrdersPage refunds', () => {
 
       const [first, second] = refundBodies as { requestId: string }[];
       expect(first.requestId === second.requestId).toBe(isSame);
+    });
+
+    const refundButton = () => screen.getByRole('button', { name: 'Refund' });
+    const ids = () => (refundBodies as { requestId: string }[]).map((body) => body.requestId);
+    const recorded = (status: AdminRefundRowDto['status']) =>
+      refund({ id: 'b', orderId: 'o1', amountPaise: 25050, status });
+
+    it('resends the same refund after a lost response and a page reload', async () => {
+      refundReply = { status: 504, message: 'Gateway Timeout' };
+      const user = await openConfirmedWithEarlierRefund();
+      await user.click(refundButton());
+      await screen.findByText(ERROR_MESSAGES.refundMaybeRecorded);
+
+      cleanup();
+      renderPage();
+      await user.click(await screen.findByText('o1'));
+
+      await waitFor(() => expect(refundButton()).toBeEnabled());
+      expect(screen.getByLabelText('Refund amount (₹)')).toHaveValue(250.5);
+      expect(screen.getByLabelText('Refund reason')).toHaveValue('Partial return');
+      await user.click(refundButton());
+      await waitFor(() => expect(refundBodies).toHaveLength(2));
+      expect(refundBodies[1]).toEqual(refundBodies[0]);
+    });
+
+    it('keeps the id on a 409, so a second click cannot start another refund', async () => {
+      refundReply = { status: 409, message: 'already recorded' };
+      const user = await openConfirmedWithEarlierRefund();
+      await user.click(refundButton());
+      await screen.findByText('already recorded');
+      await waitFor(() => expect(refundButton()).toBeEnabled());
+
+      await user.click(refundButton());
+      await waitFor(() => expect(refundBodies).toHaveLength(2));
+      expect(ids()[1]).toBe(ids()[0]);
+    });
+
+    it('sends a new refund once the history shows the lost one was recorded', async () => {
+      refundReply = { status: 504, message: 'x', recordRefund: recorded('processed') };
+      const user = await openConfirmedWithEarlierRefund();
+      await user.click(refundButton());
+      await waitFor(() => expect(screen.getByLabelText('Refund reason')).toHaveValue(''));
+
+      await user.type(screen.getByLabelText('Refund reason'), 'Second return');
+      await user.click(refundButton());
+      await waitFor(() => expect(refundBodies).toHaveLength(2));
+      expect(ids()[1]).not.toBe(ids()[0]);
+    });
+
+    it('retries as a new refund, as typed, when the lost one turns out to have failed', async () => {
+      refundReply = { status: 504, message: 'x', recordRefund: recorded('failed') };
+      const user = await openConfirmedWithEarlierRefund();
+      await user.click(refundButton());
+      await screen.findByText(/₹250.50 · Failed/);
+
+      await waitFor(() => expect(refundButton()).toBeEnabled());
+      expect(screen.getByLabelText('Refund amount (₹)')).toHaveValue(250.5);
+      await user.click(refundButton());
+      await waitFor(() => expect(refundBodies).toHaveLength(2));
+      expect(ids()[1]).not.toBe(ids()[0]);
+    });
+
+    it('stays locked after a lost response while the history cannot be loaded', async () => {
+      refundReply = { status: 504, message: 'x' };
+      const user = await openConfirmedWithEarlierRefund();
+      refundsListFails = true;
+      await user.click(refundButton());
+
+      await screen.findByText(ERROR_MESSAGES.refundHistoryLoadFailed);
+      expect(refundButton()).toBeDisabled();
     });
 
     it('on 400 shows the status the server moved the order to, with the amount locked', async () => {

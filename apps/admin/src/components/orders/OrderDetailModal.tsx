@@ -1,6 +1,6 @@
 import type { OrderVendorGroupStatus } from '@golden-abode/types';
 import { ORDER_STATUSES } from '@golden-abode/types';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import {
   ORDER_STATUS_LABELS,
@@ -18,6 +18,12 @@ import { OrderDeliverySection } from '@/components/orders/OrderDeliverySection';
 import { labelFor } from '@/constants/labels';
 import { ERROR_MESSAGES } from '@/constants/error.constants';
 import { useOrderRefundsQuery, usePaymentEventsQuery } from '@/queries/useOrdersQueries';
+import {
+  clearRefundAttempt,
+  loadRefundAttempt,
+  saveRefundAttempt,
+  type RefundAttempt,
+} from '@/utils/refundAttempt';
 import styles from '@/styles/shared.module.css';
 import type {
   OrderDetailModalProps,
@@ -44,11 +50,6 @@ export function OrderDetailModal({
   const [overrideStatus, setOverrideStatus] = useState(VENDOR_GROUP_STATUS_OPTIONS[0]);
   const [overrideReason, setOverrideReason] = useState('');
   const eventsQuery = usePaymentEventsQuery(order.id, isEventsOpen);
-  // Names the refund being asked for. Replaced only once the server has
-  // answered, so a resubmit after a lost response is recognised as the same
-  // one. Held here because the form below is rebuilt when the order changes,
-  // which is exactly what follows a lost response.
-  const refundRequestIdRef = useRef<string>(crypto.randomUUID());
   const refundsQuery = useOrderRefundsQuery(
     order.id,
     order.status !== ORDER_STATUSES.PENDING_PAYMENT,
@@ -142,10 +143,10 @@ export function OrderDetailModal({
               order={order}
               refunds={refunds}
               historyStatus={
-                refundsQuery.isSuccess ? 'loaded' : refundsQuery.isError ? 'failed' : 'loading'
+                refundsQuery.isError ? 'failed' : refundsQuery.isSuccess ? 'loaded' : 'loading'
               }
+              isHistoryRefreshing={refundsQuery.isFetching}
               isSubmitting={isSubmitting}
-              requestIdRef={refundRequestIdRef}
               onRefund={onRefund}
             />
           ) : null}
@@ -247,19 +248,43 @@ function RefundForm({
   order,
   refunds,
   historyStatus,
+  isHistoryRefreshing,
   isSubmitting,
-  requestIdRef,
   onRefund,
 }: RefundFormProps) {
-  const [amountInput, setAmountInput] = useState<string | null>(null);
-  const [reason, setReason] = useState('');
+  // A refund sent earlier whose result never arrived, even from before this
+  // popup was opened. The form picks up where it was left.
+  const [attempt, setAttempt] = useState(() => loadRefundAttempt(order.id));
+  const [amountInput, setAmountInput] = useState<string | null>(
+    attempt?.amountPaise === undefined ? null : (attempt.amountPaise / 100).toFixed(2),
+  );
+  const [reason, setReason] = useState(attempt?.reason ?? '');
   // Two clicks can land before the button re-renders as disabled; a refund
   // submitted twice would be a second refund.
   const inFlightRef = useRef(false);
   const isLocked = order.status === ORDER_STATUSES.REFUND_REQUIRED;
   // The refundable amount is the captured total less the refund history, so
   // the form is unusable until that history is known (decision 0054 rule 5).
-  const isHistoryLoaded = historyStatus === 'loaded';
+  // While a result is unknown, a list still being refetched may not show it yet.
+  const isHistoryLoaded = historyStatus === 'loaded' && !(attempt && isHistoryRefreshing);
+  // Once the history shows it, whatever became of it, the next refund is new.
+  const recordedStatus = attempt
+    ? refunds.find((refund) => refund.requestId === attempt.requestId)?.status
+    : undefined;
+  const isAttemptRecorded = recordedStatus !== undefined;
+
+  useEffect(() => {
+    if (recordedStatus === undefined || isSubmitting) {
+      return;
+    }
+    clearRefundAttempt(order.id);
+    setAttempt(null);
+    // A failed refund is usually tried again, so it stays as typed.
+    if (recordedStatus !== 'failed') {
+      setAmountInput(null);
+      setReason('');
+    }
+  }, [recordedStatus, isSubmitting, order.id]);
 
   const takenPaise = refunds
     .filter((refund) => refund.status !== 'failed')
@@ -278,6 +303,7 @@ function RefundForm({
   const canSubmit =
     isHistoryLoaded &&
     !isSubmitting &&
+    !isAttemptRecorded &&
     isAmountValid &&
     trimmedReason.length >= REFUND_REASON_MIN_LENGTH;
 
@@ -290,15 +316,19 @@ function RefundForm({
       // A refund_required order must be refunded in full (decision 0054), so
       // the server picks the amount; one is sent only for a deliberate
       // partial refund.
-      const outcome = await onRefund(order.id, {
+      const next: RefundAttempt = {
         reason: trimmedReason,
         ...(isLocked ? {} : { amountPaise }),
-        requestId: requestIdRef.current,
-      });
+        requestId: attempt?.requestId ?? crypto.randomUUID(),
+      };
+      // Saved before sending, so not even a refresh mid-request loses the id.
+      saveRefundAttempt(order.id, next);
+      setAttempt(next);
+      const outcome = await onRefund(order.id, next);
       if (outcome !== 'unknown') {
-        requestIdRef.current = crypto.randomUUID();
+        setAttempt(null);
       }
-      if (outcome !== 'failed') {
+      if (outcome === 'done' || outcome === 'pending') {
         // Back to the default, which follows the refetched history.
         setAmountInput(null);
         setReason('');

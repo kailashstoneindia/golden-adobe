@@ -126,7 +126,7 @@ export type AdminOrderDto = Omit<OrderDto, 'vendorGroups'> & {
   itemCount: number;
   // The hire request this order is booked against (orders.booking_id), if any.
   hireRequestId: string | null;
-  // A refund on this order failed with none made since, or Razorpay has not
+  // A refund on this order failed and no later one covers it, or Razorpay has not
   // accepted one for over an hour (decision 0054). The order status alone does
   // not show a failed partial refund.
   refundNeedsAttention: boolean;
@@ -136,6 +136,8 @@ export type AdminRefundRowDto = RefundDto & {
   createdByName: string | null;
   payoutReference: string | null;
   razorpayPaymentId: string | null;
+  // The id the admin form sent, so it can tell its own refund was recorded.
+  requestId: string | null;
   // Spots a refund stuck in "requested".
   updatedAt: string;
 };
