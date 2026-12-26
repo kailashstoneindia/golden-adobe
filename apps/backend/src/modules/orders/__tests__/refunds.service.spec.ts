@@ -259,6 +259,10 @@ describe('RefundsService (decision 0054)', () => {
       await partial(o);
       expect(await orderStatus(o)).toBe('refunded');
       expect(await flag(o)).toBe(false);
+
+      // Cancelling a refunded order is bookkeeping; it must not bring the flag back.
+      await t.moduleRef.get(OrdersService).adminCancel(o.orderId);
+      expect(await flag(o)).toBe(false);
     });
 
     it('flags a refund Razorpay has not accepted for an hour', async () => {

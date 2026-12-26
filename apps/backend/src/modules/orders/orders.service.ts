@@ -429,7 +429,8 @@ export class OrdersService {
   // confirmed, and one Razorpay never accepts stays requested, so neither is
   // visible in the order's status. A failed refund is settled only by a later
   // one that covers its amount, for the same vendor group or the whole order,
-  // or by the order being refunded in full.
+  // or by the order being refunded in full. A cancelled order was refunded in
+  // full first (adminCancel), so it is settled too.
   private async refundAttentionOrderIds(orderIds: string[]): Promise<Set<string>> {
     if (orderIds.length === 0) {
       return new Set();
@@ -438,7 +439,7 @@ export class OrdersService {
       `SELECT DISTINCT r.order_id FROM refunds r JOIN orders o ON o.id = r.order_id
         WHERE r.order_id IN (:orderIds)
           AND ((r.status = 'requested' AND r.created_at < now() - interval '1 hour')
-            OR (r.status = 'failed' AND o.status NOT IN ('refunded', 'refund_pending')
+            OR (r.status = 'failed' AND o.status NOT IN ('refunded', 'refund_pending', 'cancelled')
                 AND NOT EXISTS (
                   SELECT 1 FROM refunds later
                    WHERE later.order_id = r.order_id AND later.status <> 'failed'
