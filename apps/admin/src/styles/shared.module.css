@@ -879,6 +879,24 @@ textarea.input {
   max-width: 1400px;
 }
 
+/* Out of the flow, so no page moves down to make room for it. */
+.main {
+  position: relative;
+}
+
+.pageHelpLink {
+  position: absolute;
+  top: 8px;
+  right: clamp(24px, 3vw, 40px);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-sky);
+}
+
+.pageHelpLink:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 900px) {
   .authShell {
     grid-template-columns: 1fr;
