@@ -24,11 +24,19 @@ export function useDriverDeliveriesQuery(scope: DriverJobScope, isEnabled = true
   });
 }
 
+// Polls while the job is open: a refund or a reassignment by ops must reach a
+// driver who keeps this screen open on the road (the STOP banner, decision 0060).
 export function useDeliveryJobQuery(jobId: string | null) {
   return useQuery({
     queryKey: QUERY_KEYS.driver.delivery(jobId ?? ''),
     queryFn: () => deliveryService.fetchDelivery(jobId!),
     enabled: Boolean(jobId),
+    refetchInterval: (query) => {
+      const status = query.state.data?.status;
+      return status === 'assigned' || status === 'picked_up'
+        ? APP_CONSTANTS.driverJobsPollMs
+        : false;
+    },
   });
 }
 
