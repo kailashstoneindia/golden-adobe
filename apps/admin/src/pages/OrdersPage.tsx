@@ -29,7 +29,7 @@ import { ApiClientError } from '@/services/api/apiClient';
 import styles from '@/styles/shared.module.css';
 import type { RefundNotice, RefundOutcome } from '@/types/orders.types';
 import { formatDateTime } from '@/utils/date';
-import { deliverySummary, hasFailedDelivery } from '@/utils/deliverySummary';
+import { deliverySummary, needsDeliveryAttention } from '@/utils/deliverySummary';
 import { formatPaise } from '@/utils/money';
 
 export function OrdersPage() {
@@ -215,9 +215,13 @@ export function OrdersPage() {
                   <ContactCell contact={order.customer} />
                   <td>{labelFor(ORDER_STATUS_LABELS, order.status)}</td>
                   <td
-                    data-tone={hasFailedDelivery(order.vendorGroups) ? 'danger' : undefined}
+                    data-tone={
+                      needsDeliveryAttention(order.status, order.vendorGroups)
+                        ? 'danger'
+                        : undefined
+                    }
                     style={
-                      hasFailedDelivery(order.vendorGroups)
+                      needsDeliveryAttention(order.status, order.vendorGroups)
                         ? { color: 'var(--color-brick)', fontWeight: 600 }
                         : undefined
                     }

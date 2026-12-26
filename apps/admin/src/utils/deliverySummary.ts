@@ -1,4 +1,4 @@
-import { ORDER_VENDOR_GROUP_STATUSES } from '@golden-abode/types';
+import { ORDER_STATUSES, ORDER_VENDOR_GROUP_STATUSES } from '@golden-abode/types';
 import type { OrderStatus, OrderVendorGroupStatus } from '@golden-abode/types';
 
 import { VENDOR_GROUP_STATUS_LABELS } from '@/constants/order.constants';
@@ -17,8 +17,24 @@ const LIFECYCLE: OrderVendorGroupStatus[] = [
 
 const NOT_APPLICABLE = '—';
 
+// The backend stops deliveries under these orders (LOCKED_PARENT_ORDER_STATUSES).
+// Cancelled is locked there too, but it already shows a dash.
+const STOPPED_ORDER_STATUSES: readonly OrderStatus[] = [
+  ORDER_STATUSES.REFUND_REQUIRED,
+  ORDER_STATUSES.REFUND_PENDING,
+  ORDER_STATUSES.REFUNDED,
+];
+
+// Nothing is left to stop once a group is in one of these.
+const FINISHED_GROUP_STATUSES: readonly OrderVendorGroupStatus[] = [
+  ORDER_VENDOR_GROUP_STATUSES.DELIVERED,
+  ORDER_VENDOR_GROUP_STATUSES.CANCELLED,
+];
+
 // One line for the Orders grid: where the goods of this order are. An order
-// that was never paid for or has been cancelled has no delivery to report.
+// that was never paid for or has been cancelled has no delivery to report. A
+// refunded one keeps its last status, because the goods may be on a truck, but
+// says the delivery is stopped so it does not read as active.
 export function deliverySummary(
   orderStatus: OrderStatus,
   groups: { status: OrderVendorGroupStatus }[],
@@ -29,15 +45,28 @@ export function deliverySummary(
   const counts = new Map<OrderVendorGroupStatus, number>();
   for (const { status } of groups) counts.set(status, (counts.get(status) ?? 0) + 1);
 
+  const isStopped =
+    STOPPED_ORDER_STATUSES.includes(orderStatus) &&
+    groups.some(({ status }) => !FINISHED_GROUP_STATUSES.includes(status));
+  const suffix = isStopped ? ' (stopped)' : '';
+
   if (counts.size === 1) {
-    return VENDOR_GROUP_STATUS_LABELS[groups[0].status];
+    return `${VENDOR_GROUP_STATUS_LABELS[groups[0].status]}${suffix}`;
   }
-  return LIFECYCLE.filter((status) => counts.has(status))
+  const summary = LIFECYCLE.filter((status) => counts.has(status))
     .map((status) => `${counts.get(status)} ${VENDOR_GROUP_STATUS_LABELS[status]}`)
     .join(', ');
+  return `${summary}${suffix}`;
 }
 
-// True when any group's delivery failed: the grid shows that in red.
-export function hasFailedDelivery(groups: { status: OrderVendorGroupStatus }[]): boolean {
-  return groups.some((group) => group.status === ORDER_VENDOR_GROUP_STATUSES.DELIVERY_FAILED);
+// True when a failed delivery still needs ops: the grid shows that in red. Under
+// a refunded or cancelled order it cannot be re-attempted, so it is not flagged.
+export function needsDeliveryAttention(
+  orderStatus: OrderStatus,
+  groups: { status: OrderVendorGroupStatus }[],
+): boolean {
+  return (
+    orderStatus === ORDER_STATUSES.CONFIRMED &&
+    groups.some((group) => group.status === ORDER_VENDOR_GROUP_STATUSES.DELIVERY_FAILED)
+  );
 }
