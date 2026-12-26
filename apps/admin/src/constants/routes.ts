@@ -19,4 +19,6 @@ export const ROUTES = {
   catalogProducts: '/catalog/products',
   catalogImport: '/catalog/import',
   catalogReview: '/catalog/review-queue',
+  help: '/help',
+  helpTopic: '/help/:slug',
 } as const;

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 
 import { AdminLayout } from '@/components/layout/AdminLayout';
@@ -24,6 +25,20 @@ import { DriversPage } from '@/pages/DriversPage';
 import { DeliveryQueuePage } from '@/pages/DeliveryQueuePage';
 import { DeliveryBoardPage } from '@/pages/DeliveryBoardPage';
 import styles from '@/styles/shared.module.css';
+
+// Loaded only when opened: the guide's text is large and most visits never need it.
+const HelpPage = lazy(() => import('@/pages/HelpPage').then((m) => ({ default: m.HelpPage })));
+const HelpTopicPage = lazy(() =>
+  import('@/pages/HelpTopicPage').then((m) => ({ default: m.HelpTopicPage })),
+);
+
+function HelpOutlet() {
+  return (
+    <Suspense fallback={<p className={styles.pageSubtitle}>Loading help…</p>}>
+      <Outlet />
+    </Suspense>
+  );
+}
 
 function ProtectedRoute() {
   const isHydrated = useAuthStore(selectIsHydrated);
@@ -73,6 +88,10 @@ export function AppRouter() {
           <Route path={ROUTES.catalogProducts} element={<CatalogProductsPage />} />
           <Route path={ROUTES.catalogImport} element={<CatalogImportPage />} />
           <Route path={ROUTES.catalogReview} element={<CatalogReviewQueuePage />} />
+          <Route element={<HelpOutlet />}>
+            <Route path={ROUTES.help} element={<HelpPage />} />
+            <Route path={ROUTES.helpTopic} element={<HelpTopicPage />} />
+          </Route>
         </Route>
       </Route>
       <Route path="*" element={<Navigate to={ROUTES.dashboard} replace />} />

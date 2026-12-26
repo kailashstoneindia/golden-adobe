@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 
 import { APP_CONSTANTS } from '@/constants/appConstants';
+import { HELP_LINKS } from '@/constants/helpLinks';
 import { ROUTES } from '@/constants/routes';
 import { authService } from '@/services/api/authService';
 import { takeRefreshTokenForLogout } from '@/services/api/tokenRefresh';
@@ -20,6 +21,8 @@ export function AdminLayout() {
     prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
   const adminUser = useAuthStore(selectAdminUser);
   const clearSession = useAuthStore(selectClearSession);
+
+  const helpLink = HELP_LINKS[pathname];
 
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
@@ -204,6 +207,14 @@ export function AdminLayout() {
               Review queue
             </NavLink>
           </div>
+          <NavLink
+            to={ROUTES.help}
+            className={({ isActive }) =>
+              `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+            }
+          >
+            Help
+          </NavLink>
         </nav>
         <div className={styles.sidebarFooter}>
           <p className={styles.sidebarUser}>{adminUser?.email ?? adminUser?.name ?? 'Admin'}</p>
@@ -219,6 +230,12 @@ export function AdminLayout() {
       </aside>
 
       <main className={styles.main}>
+        {helpLink ? (
+          // A new tab, so a half-filled form on this page is not lost.
+          <Link className={styles.pageHelpLink} to={helpLink} target="_blank" rel="noreferrer">
+            Help with this page
+          </Link>
+        ) : null}
         <Outlet />
       </main>
     </div>
