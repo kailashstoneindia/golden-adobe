@@ -1,12 +1,38 @@
 import type { CartItemDto } from '@golden-abode/types';
-import { groupBy, sumBy } from 'lodash';
+import { sumBy } from 'lodash';
 
 import { APP_CONSTANTS, CART_LINE_WARNINGS } from '../constants';
 import type { CartVendorGroup, PriceSummary } from '../types/order-ui.types';
 
+// The cart API returns rows in no fixed order, and a quantity update often
+// moves the edited row, so items and shops jumped around on every +/− (client
+// testing feedback). Each item keeps the position it was first seen in for
+// the rest of the session; new items go to the end.
+const firstSeenPosition = new Map<string, number>();
+
+function sortByFirstSeen(items: CartItemDto[]): CartItemDto[] {
+  items.forEach((item) => {
+    if (!firstSeenPosition.has(item.id)) {
+      firstSeenPosition.set(item.id, firstSeenPosition.size);
+    }
+  });
+  return [...items].sort(
+    (a, b) => (firstSeenPosition.get(a.id) ?? 0) - (firstSeenPosition.get(b.id) ?? 0),
+  );
+}
+
+/** Groups by shop; shops keep the order of their first item, items their first-seen order. */
 export function groupCartItemsByShop(items: CartItemDto[]): CartVendorGroup[] {
-  const grouped = groupBy(items, (item) => item.vendorId);
-  return Object.values(grouped).map(toCartVendorGroup);
+  const groups = new Map<string, CartItemDto[]>();
+  sortByFirstSeen(items).forEach((item) => {
+    const shopItems = groups.get(item.vendorId);
+    if (shopItems) {
+      shopItems.push(item);
+    } else {
+      groups.set(item.vendorId, [item]);
+    }
+  });
+  return Array.from(groups.values()).map(toCartVendorGroup);
 }
 
 function toCartVendorGroup(items: CartItemDto[]): CartVendorGroup {

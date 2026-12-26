@@ -2,6 +2,7 @@ import type { SearchDocument } from '@golden-abode/types';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SearchProductCard } from '../../src/components/catalog';
 import { Screen } from '../../src/components/layout/Screen';
@@ -215,6 +216,8 @@ function SearchResultsBody({
   onProductPress,
   onLoadMore,
 }: SearchResultsBodyProps) {
+  // Clear Android's navigation bar so "Load more" stays tappable.
+  const insets = useSafeAreaInsets();
   if (isLoading) {
     return (
       <View style={styles.centered}>
@@ -248,7 +251,7 @@ function SearchResultsBody({
       data={hits}
       keyExtractor={(item) => item.id}
       renderItem={({ item }) => <SearchProductCard product={item} onPress={onProductPress} />}
-      contentContainerStyle={styles.listContent}
+      contentContainerStyle={[styles.listContent, { paddingBottom: Spacing.xxl + insets.bottom }]}
       ItemSeparatorComponent={ListSeparator}
       ListHeaderComponent={
         <Text variant="caption" color={Colors.textMuted} style={styles.resultCount}>

@@ -10,7 +10,7 @@ import type {
   SellerRowProps,
   SellersMessageProps,
 } from '../../types/catalog-search.types';
-import { formatInr } from '../../utils';
+import { formatInr, STOCK_LEVEL_LABELS, toStockLevel } from '../../utils';
 import { Card, Text } from '../ui';
 
 function OtherSellersListComponent({
@@ -103,7 +103,9 @@ function SellersMessage({ message }: SellersMessageProps) {
 }
 
 function canSelectSeller(listing: ProductListingRow): boolean {
-  return !listing.isPaint && listing.inStock;
+  return (
+    !listing.isPaint && toStockLevel(listing.inStock, listing.quantityAvailable) !== 'unavailable'
+  );
 }
 
 function formatListingMeta(listing: ProductListingRow): string {
@@ -114,10 +116,7 @@ function formatListingMeta(listing: ProductListingRow): string {
   if (listing.statedGrade) {
     parts.push(listing.statedGrade);
   }
-  parts.push(listing.inStock ? 'In stock' : 'Out of stock');
-  if (listing.quantityAvailable !== null) {
-    parts.push(`${listing.quantityAvailable} available`);
-  }
+  parts.push(STOCK_LEVEL_LABELS[toStockLevel(listing.inStock, listing.quantityAvailable)]);
   return parts.join(' · ');
 }
 

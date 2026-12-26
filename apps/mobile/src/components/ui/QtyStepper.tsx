@@ -27,6 +27,7 @@ function QtyStepperComponent({
     <View style={styles.row}>
       <Pressable
         accessibilityRole="button"
+        accessibilityLabel="Decrease quantity"
         disabled={isDisabled}
         onPress={handleDecrease}
         style={styles.button}
@@ -36,6 +37,7 @@ function QtyStepperComponent({
       <Text variant="numericSm">{quantity}</Text>
       <Pressable
         accessibilityRole="button"
+        accessibilityLabel="Increase quantity"
         disabled={isDisabled}
         onPress={handleIncrease}
         style={styles.button}
