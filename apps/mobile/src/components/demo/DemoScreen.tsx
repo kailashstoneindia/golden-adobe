@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useSegments } from 'expo-router';
 import { useCallback, useState, type ReactNode } from 'react';
 import {
   Pressable,
@@ -9,6 +9,8 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
+
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Screen } from '../layout/Screen';
 import { Text } from '../ui';
@@ -35,6 +37,12 @@ export function DemoScreen({
   children,
 }: DemoScreenProps) {
   const [isRefreshing, setIsRefreshing] = useState(false);
+  // Android draws edge to edge, so content and footers must clear the system
+  // navigation bar themselves. Inside the tabs the tab bar already does.
+  const insets = useSafeAreaInsets();
+  const segments = useSegments();
+  const isInsideTabs = segments[0] === '(tabs)';
+  const bottomInset = isInsideTabs ? 0 : insets.bottom;
   const handleRefresh = useCallback(async () => {
     if (!onRefresh) {
       return;
@@ -60,7 +68,11 @@ export function DemoScreen({
 
         <ScrollView
           style={styles.scroll}
-          contentContainerStyle={[styles.content, contentStyle]}
+          contentContainerStyle={[
+            styles.content,
+            !footer && bottomInset > 0 ? { paddingBottom: Spacing.xxl + bottomInset } : null,
+            contentStyle,
+          ]}
           showsVerticalScrollIndicator={false}
           // Keeps the focused field above the keyboard on iOS; Android
           // resizes the window instead.
@@ -89,7 +101,11 @@ export function DemoScreen({
           {children}
         </ScrollView>
 
-        {footer ? <View style={styles.footer}>{footer}</View> : null}
+        {footer ? (
+          <View style={[styles.footer, { paddingBottom: Math.max(bottomInset, Spacing.lg) }]}>
+            {footer}
+          </View>
+        ) : null}
       </View>
     </Screen>
   );

@@ -36,6 +36,9 @@ export default function ProductDetailScreen() {
   const { showSuccess, showError } = useToast();
   const addCartItem = useAddCartItemMutation();
   const [selectedVendorListingId, setSelectedVendorListingId] = useState<string | null>(null);
+  // Adding keeps the shopper on this page (client testing feedback); once
+  // something is added, the secondary button offers the cart instead.
+  const [hasAddedToCart, setHasAddedToCart] = useState(false);
   const footerPaddingBottom = Math.max(insets.bottom, Spacing.md);
   const listings = listingsQuery.data?.listings ?? [];
   const selectedListing = listings.find(
@@ -66,7 +69,7 @@ export default function ProductDetailScreen() {
       {
         onSuccess: () => {
           showSuccess(TOAST_MESSAGES.addedToCart);
-          router.push(ROUTES.tabs.cart);
+          setHasAddedToCart(true);
         },
         onError: (error) => {
           showError(getApiErrorMessage(error, ERROR_MESSAGES.addToCartFailed));
@@ -174,12 +177,21 @@ export default function ProductDetailScreen() {
             disabled={!canAddToCart(isCustomer, selectedListing, addCartItem.isPending)}
             onPress={handleAddToCart}
           />
-          <Button
-            title="Back to results"
-            variant="secondary"
-            fullWidth
-            onPress={() => router.back()}
-          />
+          {hasAddedToCart ? (
+            <Button
+              title="Go to cart"
+              variant="secondary"
+              fullWidth
+              onPress={() => router.navigate(ROUTES.tabs.cart)}
+            />
+          ) : (
+            <Button
+              title="Back to results"
+              variant="secondary"
+              fullWidth
+              onPress={() => router.back()}
+            />
+          )}
         </View>
       </View>
     </Screen>

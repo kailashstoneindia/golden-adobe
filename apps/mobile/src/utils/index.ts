@@ -13,3 +13,4 @@ export * from './cart';
 export * from './artisan';
 export * from './payment-window';
 export * from './delivery';
+export * from './stock-level';

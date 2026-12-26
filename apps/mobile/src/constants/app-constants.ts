@@ -7,6 +7,8 @@ export const APP_CONSTANTS = {
   defaultCartQuantity: 1,
   cartStaleTimeMs: 15_000,
   ordersStaleTimeMs: 15_000,
+  // At or below this many units, customers see "Low in stock" instead of "Available".
+  lowStockThreshold: 5,
   // No push yet (decision 0060): the driver's job list and the customer's
   // tracking screen poll while open.
   driverJobsPollMs: 60_000,
